@@ -1,7 +1,7 @@
 /* La Cina in rilievo: quota vera (Terrain Tiles) e colori Sentinel-2, con la rotta che ci vola sopra. Unità: 1 = 100 km. */
 const Atlante = (() => {
   const T = THREE, V3 = T.Vector3, LA0 = 31.2, LO0 = 110.6, LATO = 27, EX = 9.5, C0 = Math.cos(LA0 * Math.PI / 180), HM = 5961.25;
-  const LL = { pek: [39.91, 116.4], xiy: [34.27, 108.95], ctu: [30.66, 104.07], pvg: [31.23, 121.47], dyg: [29.345, 110.54], fhg: [27.95, 109.6], ckg: [29.56, 106.58], ljg: [26.88, 100.23], tlg: [27.2, 100.1], dig: [27.82, 99.71], dlu: [25.7, 100.16], hsn: [30.13, 118.17], hgh: [30.25, 120.15], kwl: [24.78, 110.49], hkg: [22.28, 114.17] };
+  const LL = { pek: [39.91, 116.4], xiy: [34.27, 108.95], ctu: [30.66, 104.07], pvg: [31.23, 121.47], dyg: [29.345, 110.54], fhg: [27.95, 109.6], ckg: [29.56, 106.58], ljg: [26.88, 100.23], tlg: [27.2, 100.1], dig: [27.82, 99.71], dlu: [25.7, 100.16], hsn: [30.13, 118.17], hgh: [30.25, 120.15], kwl: [24.78, 110.49], jzg: [33.2, 103.9], eme: [29.55, 103.55] };
   const KM = LATO * 100 / 111.32, xz = ([la, lo]) => [(lo - LO0) * C0 / KM * LATO, (LA0 - la) / KM * LATO];
   const COM = `precision highp float;uniform sampler2D tH,tC,tP;uniform float uT,uD;uniform vec3 uSol,uEye;const float L=${LATO}.;
 float hgt(vec2 p){vec2 u=clamp(p/L+.5,0.,1.)*vec2(textureSize(tH,0))-.5;ivec2 i=ivec2(floor(u)),m=textureSize(tH,0)-1;vec2 f=u-vec2(i);

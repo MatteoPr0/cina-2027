@@ -24,19 +24,20 @@ let stile = [0, 1, 2].includes(leggi('style', 1)) ? leggi('style', 1) : 1, tappa
 const src = (k, g) => `foto/${k}${g ? '' : '-s'}.webp`;
 const img = (k, sizes, cl = '', pigra = true) => { const f = FOTO[k], v = f.h > f.w; return `<img class="${cl}" src="${src(k)}" srcset="${src(k)} ${v ? 800 : 900}w, ${src(k, 1)} ${f.w}w" sizes="${sizes}" width="${f.w}" height="${f.h}" alt="${esc(f.t)}"${pigra ? ' loading="lazy"' : ''} decoding="async">`; };
 const firma = f => `${f.a ? 'Foto di ' + f.a + ' su ' : 'Foto da '}${f.d}`;
-$('#rotoli').innerHTML = ROTTE.map(r => `<button type="button" class="pan" role="radio" data-id="${r.id}" style="--rc:${r.acc}">${img(r.foto, '(max-width:760px) 100vw, 60vw')}<span class="vert" aria-hidden="true">${r.cjk}</span><span class="pan-t"><em>${esc(r.pregio)}</em><b>${esc(r.nome)}</b><span class="piu"><small>${r.stops.filter(s => s !== 'tlg').map(s => TAPPE[s].n).join(', ')}</small><span class="kv"></span></span></span></button>`).join('');
+const costo = (r, s, ex) => { const v = VOCI.map(([k]) => Math.round(r.costi[k] * (STILI[s][k] || 1))); const e = ex ? r.extra.reduce((a, x, i) => a + (leggi('ex2:' + r.id, []).includes(i) ? x[1] : 0), 0) : 0; return { v, tot: v.reduce((a, b) => a + b, 0) + e }; };
+$('#rotoli').innerHTML = ROTTE.map(r => `<button type="button" class="pan" role="radio" data-id="${r.id}" style="--rc:${r.acc}">${img(r.foto, '(max-width:760px) 100vw, 60vw')}<span class="vert" aria-hidden="true">${r.cjk}</span><span class="pan-t">${costo(r, 1).tot < BASSO ? `<span class="soglia">Sotto ${mille(BASSO)} €</span>` : ''}<em>${esc(r.pregio)}</em><b>${esc(r.nome)}</b><span class="piu"><small>${r.stops.filter(s => s !== 'tlg').map(s => TAPPE[s].n).join(', ')}</small><span class="kv"></span></span></span></button>`).join('');
 $('#vedute').innerHTML = ROTTE.map(r => `<button type="button" data-id="${r.id}"><b>${esc(r.nome)}</b><span>${esc(r.luogo)}</span></button>`).join('');
 $('#crediti').innerHTML = Object.values(FOTO).map(f => `<a href="${f.u}" target="_blank" rel="noopener">${esc(f.t)}</a>${f.a ? ', ' + esc(f.a) : ''} (${f.d})`).join('; ') + '. Licenze Pexels e Unsplash.';
 $('#finestre').innerHTML = FINESTRE.map(w => `<button type="button" class="fin" role="radio" data-id="${w.id}"><b></b><span></span></button>`).join('');
 $('#stili').innerHTML = STILI.map((s, i) => `<button type="button" role="radio" data-i="${i}">${s.n}</button>`).join('');
+$('#gruppi').innerHTML = `<thead><tr><th>Chi</th><th>Viaggio</th><th>Prezzo esposto</th><th>Tutto compreso, stima</th><th>La nostra più simile</th></tr></thead><tbody>${GRUPPI.map(g => { const r = ROTTE.find(x => x.id === g.r); return `<tr><td data-l=""><b>${g.chi}</b></td><td data-l="Viaggio"><a href="${g.u}" target="_blank" rel="noopener">${esc(g.n)}</a><br>${esc(g.d)}</td><td data-l="Prezzo esposto">${esc(g.p)}</td><td data-l="Tutto compreso, stima"><b>${mille(g.t)} €</b></td><td data-l="La nostra più simile"><button type="button" data-id="${r.id}">${esc(r.nome)}</button><br>${euro(costo(r, 1).tot)}</td></tr>`; }).join('')}</tbody>`;
 $('#kit-l').innerHTML = KIT.map(k => `<div><span class="pen" aria-hidden="true">${k[0]}</span><h3>${esc(k[1])}</h3><p>${esc(k[2])}</p></div>`).join('');
 
-const costo = (r, s, ex) => { const v = VOCI.map(([k]) => Math.round(r.costi[k] * (STILI[s][k] || 1))); const e = ex ? r.extra.reduce((a, x, i) => a + (leggi('ex:' + r.id, []).includes(i) ? x[1] : 0), 0) : 0; return { v, tot: v.reduce((a, b) => a + b, 0) + e }; };
 
 function sceltaUI() {
   const v = viaggio(R, W);
   $$('.pan').forEach(b => { const on = b.dataset.id === R.id, r = ROTTE.find(x => x.id === b.dataset.id), q = viaggio(r, W); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; b.querySelector('.kv').textContent = `${r.giorni} giorni, ${q.ferie} di ferie, circa ${euro(costo(r, 1).tot)}`; });
-  $$('#vedute button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === R.id));
+  $$('#vedute button').forEach(b => { const on = b.dataset.id === R.id; b.setAttribute('aria-pressed', on); if (on) b.parentNode.scrollTo({ left: b.offsetLeft - 18, behavior: FERMO ? 'auto' : 'smooth' }); });
   $$('.fin').forEach(b => { const w = FINESTRE.find(x => x.id === b.dataset.id), q = viaggio(R, w), on = w === W; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; b.querySelector('b').textContent = periodo(q); b.querySelector('span').textContent = `${w.nome}, ${q.ferie} ferie`; });
   $('#fin-nota').textContent = W.nota + (v.slitta ? ` Con questa rotta si parte ${GIL[dow(v.start)]} ${corta(v.start)}, il primo giorno utile per il volo.` : '');
   $('#scelta').textContent = `${R.nome}, ${periodo(v)}`;
@@ -48,10 +49,10 @@ function confronto() {
   $('#cfr').innerHTML = `<thead><tr><td></td>${ROTTE.map(r => `<th scope="col"><button type="button" data-id="${r.id}" class="${r === R ? 'on' : ''}" style="--rc:${r.acc}">${esc(r.nome)}</button></th>`).join('')}</tr></thead><tbody>` +
     riga('Per chi', r => esc(r.pregio)) + riga('Date', (r, v) => `${periodo(v)}`) + riga('Ferie', (r, v) => `${v.ferie} giorni`) +
     riga('Volo', (r, v) => `${v.vo.cod.split(' / ')[0]} e ${v.vr.cod.split(' / ')[1]}`) +
-    riga('Dove si dorme', r => `${r.capitoli.length} basi, ${r.giorni - 3} notti`) +
+    riga('Dove si dorme', r => `${r.basi} hotel, ${r.giorni - 3} notti`) +
     riga('Spostamenti', r => { const n = m => r.tratte.filter(t => t[2] === m).length, p = (k, s, q) => k ? `${k} ${k > 1 ? q : s}` : ''; return [p(n('treno'), 'treno', 'treni'), p(n('volo'), 'volo interno', 'voli interni'), n('auto') ? 'auto con autista' : ''].filter(Boolean).join(', '); }) +
     riga('Pioggia', r => { const g = pioggia(r, W); return `${it(g)} giorni su 14<span class="goc" style="--v:${(g / 14 * 100).toFixed(0)}%"></span>`; }) +
-    riga('Quota massima', r => `${mille(r.max)} m`) + riga('A testa', r => `circa ${euro(costo(r, 1).tot)}`) + '</tbody>';
+    riga('Quota massima', r => `${mille(r.max)} m`) + riga('A testa', r => `<b class="eur">${euro(costo(r, 1).tot)}</b>${costo(r, 1).tot < BASSO ? `<span class="soglia">Sotto ${mille(BASSO)} €</span>` : ''}`) + riga('Versione Essenziale', r => euro(costo(r, 0).tot)) + '</tbody>';
   const sc = $('#cfr').parentNode, th = $('#cfr .on'); if (sc.scrollWidth > sc.clientWidth + 4) sc.scrollLeft = th.closest('th').offsetLeft - 110;
 }
 
@@ -77,24 +78,24 @@ function mappa(muovi) {
 function scheda(s) {
   tappa = s; const t = TAPPE[s], c = CLIMA[s][W.id], n = notti(R)[s], i = R.stops.indexOf(s);
   atl?.accendi(s);
-  $('#scheda').innerHTML = `<div class="sch-f">${img(t.f[0], '400px')}<span class="pen" aria-hidden="true">${t.h}</span></div><h3>${t.n}</h3><p>${esc(t.d)}</p><dl><dt>Notti</dt><dd>${n || 'di passaggio'}</dd><dt>Quota</dt><dd>${mille(t.q)} m</dd><dt>Clima</dt><dd>${c[0]}° di giorno, ${c[1]}° di notte</dd><dt>A tavola</dt><dd>${esc(t.c)}</dd></dl><div class="pag"><button type="button" data-v="${R.stops[(i - 1 + R.stops.length) % R.stops.length]}">Indietro</button><button type="button" data-v="${R.stops[(i + 1) % R.stops.length]}">Tappa dopo</button></div>`;
+  $('#scheda').innerHTML = `<div class="sch-f">${img(t.f[0], '400px')}<span class="pen" aria-hidden="true">${t.h}</span></div><h3>${t.n}</h3><p>${esc(t.d)}</p><dl><dt>Notti</dt><dd>${n || 'di passaggio'}</dd><dt>Quota</dt><dd>${t.qt || mille(t.q) + ' m'}</dd><dt>Clima</dt><dd>${c[0]}° di giorno, ${c[1]}° di notte</dd><dt>A tavola</dt><dd>${esc(t.c)}</dd></dl><div class="pag"><button type="button" data-v="${R.stops[(i - 1 + R.stops.length) % R.stops.length]}">Indietro</button><button type="button" data-v="${R.stops[(i + 1) % R.stops.length]}">Tappa dopo</button></div>`;
 }
 
 /* ---------- diario ---------- */
 function quota() {
-  const N = []; R.capitoli.forEach(c => { for (let i = 0; i < c.n; i++) N.push(c.s); });
-  const Wd = 1000, H = 230, b = 176, mx = 3600, X = i => 40 + i * (Wd - 80) / (N.length - 1), Y = q => b - q / mx * 140, y = N.map(s => Y(TAPPE[s].q));
-  const alto = Math.max(...N.map(s => TAPPE[s].q)); let d = `M0 ${b + 8}L0 ${y[0]}`; N.forEach((_, i) => { const x = X(i); if (!i) d += `L${x} ${y[0]}`; else { const m = (X(i - 1) + x) / 2; d += `C${m} ${y[i - 1]} ${m} ${y[i]} ${x} ${y[i]}`; } }); d += `L${Wd} ${y[N.length - 1]}L${Wd} ${b + 8}Z`;
-  $('#quota-n').textContent = alto > 2500 ? 'Si sale per gradi: tre notti a 2.400 metri prima di dormire a 3.280, e il primo giorno lassù è leggero.' : alto > 1000 ? 'Una sola notte in alto, sulla vetta di Huangshan. Portate una giacca: l’alba è fredda.' : 'Si dorme sempre sotto i 500 metri: nessun problema di quota.';
-  let et = ''; for (let i = 0; i < N.length;) { let j = i; while (N[j + 1] === N[i]) j++; const x = (X(i) + X(j)) / 2; et += `<text x="${x}" y="${b + 32}" text-anchor="middle" font-size="17" font-weight="700" fill="#1B2A33">${TAPPE[N[i]].n}</text><text x="${x}" y="${Math.min(...y.slice(i, j + 1)) - 14}" text-anchor="middle" font-size="16" fill="#48565E">${mille(TAPPE[N[i]].q)} m</text>`; for (let k = i; k <= j; k++) et += `<circle cx="${X(k)}" cy="${y[k]}" r="5.500" fill="#F6F2EA" stroke="var(--acc)" stroke-width="3"/>`; i = j + 1; }
+  const N = []; R.capitoli.forEach(c => { for (let i = 0; i < c.n; i++) N.push({ s: c.s, q: c.q?.[i] ?? TAPPE[c.s].q, n: c.q ? null : TAPPE[c.s].n }); });
+  const Wd = 1000, H = 230, b = 176, mx = 3600, X = i => 40 + i * (Wd - 80) / (N.length - 1), Y = q => b - q / mx * 140, y = N.map(o => Y(o.q));
+  let d = `M0 ${b + 8}L0 ${y[0]}`; N.forEach((_, i) => { const x = X(i); if (!i) d += `L${x} ${y[0]}`; else { const m = (X(i - 1) + x) / 2; d += `C${m} ${y[i - 1]} ${m} ${y[i]} ${x} ${y[i]}`; } }); d += `L${Wd} ${y[N.length - 1]}L${Wd} ${b + 8}Z`;
+  $('#quota-n').textContent = R.alto;
+  let et = ''; for (let i = 0; i < N.length;) { let j = i; while (N[j + 1]?.s === N[i].s) j++; const x = (X(i) + X(j)) / 2; et += `<text x="${x}" y="${b + 32}" text-anchor="middle" font-size="17" font-weight="700" fill="#1B2A33">${TAPPE[N[i].s].n}</text>`; for (let a = i; a <= j;) { let z = a; while (z < j && N[z + 1].q === N[a].q) z++; et += `<text x="${(X(a) + X(z)) / 2}" y="${y[a] - 14}" text-anchor="middle" font-size="16" fill="#48565E">${mille(N[a].q)} m</text>`; a = z + 1; } for (let k = i; k <= j; k++) et += `<circle cx="${X(k)}" cy="${y[k]}" r="5.500" fill="#F6F2EA" stroke="var(--acc)" stroke-width="3"/>`; i = j + 1; }
   $('#quota-svg').innerHTML = `<div class="scorri"><svg viewBox="0 0 ${Wd} ${H}" style="min-width:640px;width:100%" role="img" aria-label="Quota di ogni notte"><defs><linearGradient id="gq" x2="0" y2="1"><stop stop-color="${R.acc}"/><stop offset="1" stop-color="${R.acc2}"/></linearGradient></defs><path d="${d}" fill="url(#gq)"/><path d="${d}" fill="none" stroke="${R.acc2}" stroke-width="2" transform="translate(0 13)" opacity=".55"/><rect y="${b + 8}" width="${Wd}" height="16" fill="#F6F2EA"/>${et}</svg></div>`;
 }
 function diario() {
   const v = viaggio(R, W); let g = 0;
   $('#d-tit').textContent = R.nome + ', giorno per giorno'; $('#d-sub').textContent = `Da ${GIL[dow(v.start)]} ${v.start.getUTCDate()} ${MEL[v.start.getUTCMonth()]} a ${GIL[dow(v.end)]} ${v.end.getUTCDate()} ${MEL[v.end.getUTCMonth()]}. ${R.giorni} giorni, ${v.ferie} di ferie, ritmo ${R.ritmo.toLowerCase()}.`;
   quota();
-  $('#capitoli').innerHTML = R.capitoli.map(c => { const t = TAPPE[c.s], f = t.f; let da = g + 1;
-    return `<article class="cap"><header>${img(f[0], '100vw')}<div class="cap-t"><span class="pen" aria-hidden="true">${t.h}</span><h3>${t.n}</h3><p>${c.n} ${c.n > 1 ? 'notti' : 'notte'}, giorni ${da}–${da + c.g.length - 1}</p></div><button type="button" class="lente" data-f="${f.join()}" data-i="0">${esc(FOTO[f[0]].t)}</button></header><div class="cap-c"><div class="lato"><p>${esc(t.d)}</p><p><b>Si dorme.</b> ${esc(c.dove)}.</p><p><b>A tavola.</b> ${esc(t.c)}</p><div class="scatti">${f.slice(1).map((k, i) => `<button type="button" data-f="${f.join()}" data-i="${i + 1}" aria-label="Ingrandisci: ${esc(FOTO[k].t)}" class="${FOTO[k].h > FOTO[k].w ? 'v' : ''}">${img(k, '(max-width:760px) 90vw, 440px')}</button>`).join('')}</div></div><ol>${c.g.map(x => { g++; const d = new Date(+v.start + (g - 1) * GG); return `<li class="gg"><span class="num${g > 10 ? ' l' : ''}" aria-hidden="true">${CN[g]}</span><div><time datetime="${iso(d)}">Giorno ${g}, ${GI[dow(d)]} ${corta(d)}</time>${dueGiu(d) ? '<span class="festa">Festa della Repubblica</span>' : drago(d) ? '<span class="festa">Dragon Boat, giorno festivo</span>' : ''}<h4>${esc(x[0])}</h4><p>${esc(x[1])}</p><span class="tag">${esc(x[2])}</span></div></li>`; }).join('')}</ol></div></article>`; }).join('');
+  $('#capitoli').innerHTML = R.capitoli.map(c => { const T = TAPPE[c.s], t = { ...T, n: c.tit || T.n, h: c.cjk || T.h, d: c.d || T.d, c: c.c || T.c }, f = c.f || T.f; let da = g + 1;
+    return `<article class="cap"><header>${img(f[0], '100vw')}<div class="cap-t"><span class="pen" aria-hidden="true">${t.h}</span><h3>${t.n}</h3><p>${c.n} ${c.n > 1 ? 'notti' : 'notte'}, ${c.g.length > 1 ? `giorni ${da}–${da + c.g.length - 1}` : 'giorno ' + da}</p></div><button type="button" class="lente" data-f="${f.join()}" data-i="0">${esc(FOTO[f[0]].t)}</button></header><div class="cap-c"><div class="lato"><p>${esc(t.d)}</p><p><b>Si dorme.</b> ${esc(c.dove)}.</p><p><b>A tavola.</b> ${esc(t.c)}</p><div class="scatti">${f.slice(1).map((k, i) => `<button type="button" data-f="${f.join()}" data-i="${i + 1}" aria-label="Ingrandisci: ${esc(FOTO[k].t)}" class="${FOTO[k].h > FOTO[k].w ? 'v' : ''}">${img(k, '(max-width:760px) 90vw, 440px')}</button>`).join('')}</div></div><ol>${c.g.map(x => { g++; const d = new Date(+v.start + (g - 1) * GG); return `<li class="gg"><span class="num${g > 10 ? ' l' : ''}" aria-hidden="true">${CN[g]}</span><div><time datetime="${iso(d)}">Giorno ${g}, ${GI[dow(d)]} ${corta(d)}</time>${dueGiu(d) ? '<span class="festa">Festa della Repubblica</span>' : drago(d) ? '<span class="festa">Dragon Boat, giorno festivo</span>' : ''}<h4>${esc(x[0])}</h4><p>${esc(x[1])}</p><span class="tag">${esc(x[2])}</span></div></li>`; }).join('')}</ol></div></article>`; }).join('');
 }
 
 /* ---------- date ---------- */
@@ -124,12 +125,14 @@ function budget() {
   const { v, tot } = costo(R, stile, true), mx = Math.max(...v), da = totV || tot, t0 = performance.now(); cancelAnimationFrame(totA);
   const passo = n => { const p = FERMO ? 1 : Math.min(1, (n - t0) / 650); totV = da + (tot - da) * (1 - (1 - p) ** 3); $('#tot').textContent = euro(totV); if (p < 1) totA = requestAnimationFrame(passo); }; passo(t0); aba?.numero(Math.round(tot / 10) * 10);
   $('#tot2').textContent = `a testa, circa ${mille(Math.round(tot * CAMBIO / 100) * 100)} yuan. In due ${euro(Math.round(tot / 10) * 20)}.`;
+  const m = TETTO - tot; $('#tetto').innerHTML = `<i style="--v:${Math.min(100, tot / TETTO * 100).toFixed(1)}%"></i><span>${m >= 0 ? `${euro(m)} sotto il tetto di ${mille(TETTO)} €` : `${euro(-m)} oltre il tetto di ${mille(TETTO)} €`}</span>`; $('#tetto').classList.toggle('oltre', m < 0);
+  $('#dettaglio').innerHTML = VOCI.map(([k, t]) => `<h4>${t}</h4><ul>${R.conto[k].map(x => k === 'hotel' ? `<li><span>${esc(x[0])}, ${x[1]} ${x[1] > 1 ? 'notti' : 'notte'} a ${x[2]} € la doppia</span><b>${Math.round(x[1] * x[2] / 2)} €</b></li>` : `<li><span>${esc(x[0])}</span><b>${x[1]} €</b></li>`).join('')}</ul>`).join('');
   $$('#stili button').forEach((b, i) => { b.setAttribute('aria-checked', i === stile); b.tabIndex = i === stile ? 0 : -1; });
-  $('#voci').innerHTML = VOCI.map(([k, t], i) => `<div><span>${t}</span><b>${euro(v[i])}</b><i style="--v:${(v[i] / mx * 100).toFixed(1)}%"></i></div>`).join('');
+  $('#voci').innerHTML = VOCI.map(([k, t], i) => `<div><span>${t}</span><b>${mille(v[i])}\u00A0€</b><i style="--v:${(v[i] / mx * 100).toFixed(1)}%"></i></div>`).join('');
 }
-function extra() { const s = leggi('ex:' + R.id, []); $('#extra').innerHTML = R.extra.map((x, i) => `<label><input type="checkbox" id="ex-${i}" data-i="${i}"${s.includes(i) ? ' checked' : ''}><span>${esc(x[0])}</span><b>+ ${x[1]} €</b></label>`).join(''); }
-function lista() { const s = leggi('chk2:' + R.id, []); $('#ls-t').textContent = 'Prenotazioni per ' + R.nome; $('#ls').innerHTML = R.lista.map((x, i) => `<li><label><span class="q">${esc(x[0])}</span><div><b>${esc(x[1])}</b>${esc(x[2])}</div><input type="checkbox" id="ls-${i}" data-i="${i}"${s.includes(i) ? ' checked' : ''} aria-label="Fatto: ${esc(x[1])}"><span class="st" aria-hidden="true">好</span></label></li>`).join(''); conta(); }
-function conta() { $('#ls-n').textContent = `${leggi('chk2:' + R.id, []).length} di ${R.lista.length} fatte, salvate su questo dispositivo`; }
+function extra() { const s = leggi('ex2:' + R.id, []); $('#extra').innerHTML = R.extra.map((x, i) => `<label><input type="checkbox" id="ex-${i}" data-i="${i}"${s.includes(i) ? ' checked' : ''}><span>${esc(x[0])}</span><b>+ ${x[1]} €</b></label>`).join(''); }
+function lista() { const s = leggi('chk3:' + R.id, []); $('#ls-t').textContent = 'Prenotazioni per ' + R.nome; $('#ls').innerHTML = R.lista.map((x, i) => `<li><label><span class="q">${esc(x[0])}</span><div><b>${esc(x[1])}</b>${esc(x[2])}</div><input type="checkbox" id="ls-${i}" data-i="${i}"${s.includes(i) ? ' checked' : ''} aria-label="Fatto: ${esc(x[1])}"><span class="st" aria-hidden="true">好</span></label></li>`).join(''); conta(); }
+function conta() { $('#ls-n').textContent = `${leggi('chk3:' + R.id, []).length} di ${R.lista.length} fatte, salvate su questo dispositivo`; }
 
 /* ---------- regia ---------- */
 let scena = null;
@@ -143,13 +146,14 @@ function vaiFin(id) { W = FINESTRE.find(w => w.id === id); date_e_giorni(); link
 const radio = (sel, item, f) => { const el = $(sel); el.addEventListener('click', e => { const b = e.target.closest(item); if (b) f(b); }); el.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = [...el.querySelectorAll(item)], n = l[(l.indexOf(document.activeElement) + d + l.length) % l.length]; f(n); n.focus(); }); };
 radio('#rotoli', '.pan', b => vaiRotta(b.dataset.id)); radio('#finestre', '.fin', b => vaiFin(b.dataset.id)); radio('#stili', 'button', b => { stile = +b.dataset.i; salva('style', stile); budget(); });
 $('#cfr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) vaiRotta(b.dataset.id); });
+$('#gruppi').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { vaiRotta(b.dataset.id); $('#percorsi').scrollIntoView(); } });
 $('#vedute').addEventListener('click', e => { const b = e.target.closest('button'); if (b) vaiRotta(b.dataset.id); });
 $('#scheda').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const avanti = b === b.parentNode.lastElementChild; scheda(b.dataset.v); atl?.vicino(b.dataset.v); $('#ripeti').textContent = 'Sorvola la rotta'; $('#scheda .pag').children[avanti ? 1 : 0].focus(); } });
 if (FERMO) $('#ripeti').hidden = true;
 $('#ripeti').addEventListener('click', () => { if (!atl) return; if (atl.inViaggio) { atl.insieme(); $('#ripeti').textContent = 'Sorvola la rotta'; } else { atl.parti(true); $('#ripeti').textContent = 'Ferma il volo'; } });
 $('#tutta').addEventListener('click', () => { atl?.insieme(); $('#ripeti').textContent = 'Sorvola la rotta'; });
 const spunta = (sel, k, dopo) => $(sel).addEventListener('change', e => { const i = +e.target.dataset.i, a = leggi(k + R.id, []).filter(x => x !== i); if (e.target.checked) a.push(i); salva(k + R.id, a); dopo(); });
-spunta('#extra', 'ex:', budget); spunta('#ls', 'chk2:', conta);
+spunta('#extra', 'ex2:', budget); spunta('#ls', 'chk3:', conta);
 let gal = [], gi = 0; const mostra = i => { gi = (i + gal.length) % gal.length; const f = FOTO[gal[gi]]; $('#lb-i').src = src(gal[gi], 1); $('#lb-i').alt = f.t; $('#lb-c').innerHTML = `${esc(f.t)}. <a href="${f.u}" target="_blank" rel="noopener">${esc(firma(f))}</a>`; };
 $('#capitoli').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; gal = b.dataset.f.split(','); mostra(+b.dataset.i); $('#lb').showModal(); });
 $('#lb').addEventListener('click', e => { if (e.target.id === 'lb-n') mostra(gi + 1); else if (e.target.id === 'lb-p') mostra(gi - 1); else if (e.target.id !== 'lb-i' && !e.target.closest('a')) $('#lb').close(); });

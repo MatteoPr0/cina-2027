@@ -11,13 +11,16 @@ const Terra = (() => {
     yunnan: { km: 29, min: 1622.4, max: 5457.8, sole: [215, 16], solC: [1.0, .62, .38], solI: 8, cie: [.10, .26, .54], cie2: [1.0, .72, .58], amb: .72,
       cam: [5600, 0, 10600, 1500], mira: [-1500, 2850, 4200], fov: 36, foschia: 2.4e-5, neb: [1150, 2350, 2.2, 2600], nebD: .0021, bosco: .6, suolo: [.030, .055, .022], suolo2: [.075, .075, .045], roccia: [.25, .225, .21], neve: [2450, 3000], esp: 1.0 },
     acque: { km: 9, min: 84.3, max: 854.9, sole: [80, 8], solC: [1.0, .60, .34], solI: 7.5, cie: [.16, .34, .58], cie2: [1.12, .76, .50], amb: .95,
-      cam: [-500, 0, 100, 150], mira: [1900, 60, -250], fov: 42, foschia: 1.7e-4, neb: [18, 130, .8, 900], nebD: .0052, bosco: 1, suolo: [.035, .070, .026], suolo2: [.075, .11, .04], roccia: [.30, .30, .285], acqua: 31.3, esp: 1.0 }
+      cam: [-500, 0, 100, 150], mira: [1900, 60, -250], fov: 42, foschia: 1.7e-4, neb: [18, 130, .8, 900], nebD: .0052, bosco: 1, suolo: [.035, .070, .026], suolo2: [.075, .11, .04], roccia: [.30, .30, .285], acqua: 31.3, esp: 1.0 },
+    /* Lago Lungo di Jiuzhaigou, 3.100 m */
+    sichuan: { km: 9, min: 3068.7, max: 4570.7, sole: [72, 33], solC: [1.0, .80, .58], solI: 8, cie: [.12, .30, .60], cie2: [.92, .84, .74], amb: .85,
+      conifere: 1, cam: [420, 0, -2200, 40], mira: [-260, 260, 800], fov: 46, foschia: 6e-5, neb: [16, 165, .7, 800], nebD: .0020, bosco: 1, suolo: [.018, .048, .027], suolo2: [.038, .068, .034], roccia: [.27, .25, .235], neve: [740, 1040], acqua: 6, fondo: [.010, .150, .165], esp: 1.0 }
   };
   const carica = src => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
   /* ---------- GLSL comune ---------- */
   const COM = `precision highp float;precision highp int;precision highp sampler3D;
-uniform sampler2D tH,tP,tC;uniform sampler3D tN;uniform float uL,uA,uT,uAcqua,uFos,uNebD,uAmb,uSolI,uEsp,uVelo;uniform vec3 uSol,uSolC,uCie,uCie2,uEye;uniform vec4 uNeb;
+uniform sampler2D tH,tP,tC;uniform sampler3D tN;uniform float uL,uA,uT,uAcqua,uFos,uNebD,uAmb,uSolI,uEsp,uVelo;uniform vec3 uSol,uSolC,uCie,uCie2,uEye,uFondo;uniform vec4 uNeb;
 #define PI 3.14159265
 vec2 spec(vec2 u){u=mod(u,2.);return min(u,2.-u);}
 vec2 aUV(vec2 xz){return spec(xz/uL+.5);}
@@ -84,7 +87,7 @@ void main(){vec3 p=vP;vec2 u=aUV(p.xz);vec4 P=texture(tP,u);vec2 q=mod(p.xz/uL+.
   float t=14.,hit=0.,pt=0.;vec3 rp=p;for(int i=0;i<44;i++){rp=p+r*t;if(rp.y>uA)break;if(hgt(rp.xz)>rp.y){hit=1.;break;}pt=t;t*=1.115;t+=6.;}
   vec3 rc=foschia(r);if(hit>.5){float a=pt,bq=t;for(int i=0;i<5;i++){float m=(a+bq)*.5;rp=p+r*m;if(hgt(rp.xz)>rp.y)bq=m;else a=m;}
    vec4 RP=texture(tP,aUV(rp.xz));vec3 rn=vec3(RP.b,0,RP.a);rn.y=sqrt(max(.01,1.-dot(rn,rn)));vec3 ra=mix(uSuo,uRoc,smoothstep(.2,.45,1.-rn.y)*.6);vec3 rl=illumina(ra,rn,rp,RP.g,inLuce(rp,20.),.3);rc=mix(foschia(r),rl,exp(-bq*uFos*1.7)*.92);}
-  float fr=.03+.97*pow(1.-max(dot(-v,n),0.),5.);vec3 fondo=vec3(.030,.060,.052)*(uCie2+uSolC*inLuce(p,30.)*1.2);
+  float fr=.03+.97*pow(1.-max(dot(-v,n),0.),5.);vec3 fondo=uFondo*(uCie2+uSolC*inLuce(p,30.)*1.2);
   c=mix(fondo,rc,clamp(fr*1.1+.10,0.,1.));float sp=pow(max(dot(r,uSol),0.),420.);c+=uSolC*sp*18.*inLuce(p,30.);}
  o=vec4(c,1.);}`;
   const V_ALB = COM + `in vec4 dati;out vec3 vP;out vec4 vD;uniform float uPx;void main(){vP=position;vD=dati;vec4 v=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;gl_PointSize=clamp(dati.x*uPx/max(1.,-v.z),0.,180.);}`;
@@ -145,7 +148,7 @@ void main(){float z=texture(tD,vU).r;vec3 P=mondo(vU,min(z,.99999)),D=normalize(
     if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('niente render target float');
     const u = {}; for (const k of ['tH', 'tP', 'tC', 'tN', 'tD', 'tS', 'tF']) u[k] = { value: null };
     for (const [k, v] of Object.entries({ uL: 1, uA: 1, uT: 0, uAcqua: -1e4, uFos: 0, uNebD: 0, uAmb: 1, uSolI: 1, uEsp: 1, uVelo: 1, uFr: 0, uVedi: 1, uBosco: 1, uStrati: 0, uGr: 1, uPx: 1, uZ: 0 })) u[k] = { value: v };
-    for (const k of ['uSol', 'uSolC', 'uCie', 'uCie2', 'uEye', 'uSuo', 'uSuo2', 'uRoc']) u[k] = { value: new V3() };
+    for (const k of ['uSol', 'uSolC', 'uCie', 'uCie2', 'uEye', 'uSuo', 'uSuo2', 'uRoc', 'uFondo']) u[k] = { value: new V3() };
     u.uNeb = { value: new T.Vector4() }; u.uNeve = { value: new T.Vector2() }; u.uR = { value: new T.Vector2() }; u.uSc = { value: new T.Vector2() }; u.uInv = { value: new T.Matrix4() };
     const mat = (v, f, x) => new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: v.replace('in vec3 normal;', ''), fragmentShader: f, uniforms: u, ...x });
     const mq = f => mat(VQ, f, { depthTest: false, depthWrite: false, blending: T.NoBlending });
@@ -198,13 +201,13 @@ void main(){float z=texture(tD,vU).r;vec3 P=mondo(vU,min(z,.99999)),D=normalize(
       /* alberi: chiome come sprite illuminati, più fitti vicino */
       if (s.bosco === 1) { const na2 = mob ? 26000 : 90000, R = rnd(11), ap = [], ad = [], gr = s.km / 5, vieta = new Set(); if (muro) for (const v of muro.vie) for (const p of v) for (let a = -1; a < 2; a++) for (let b3 = -1; b3 < 2; b3++) vieta.add(((p.x / 6 | 0) + a) + ',' + ((p.z / 6 | 0) + b3));
         for (let t = 0, k = 0; k < na2 && t < na2 * 5; t++) { const rr = 45 * gr + Math.pow(R(), 1.75) * s.km * 420, a = dir + (R() - .5) * 1.55, x = eye.x + Math.cos(a) * rr, z = eye.z + Math.sin(a) * rr, y = C.q(x, z), p = C.pend(x, z); if (p > (s.strati ? 1.5 : 1.15)) continue; const cc = C.colo(x, z); if (cc[3] > 90 || (cc[0] > cc[1] * 1.02 && cc[0] > 70)) continue; if (s.acqua && (y < s.acqua + 3 || (p < .10 && R() < .8))) continue; if (vieta.has((x / 6 | 0) + ',' + (z / 6 | 0))) continue;
-          const alto = s.strati && p < .9 && R() < .55 || s.muro && R() < .12; const d = (alto ? 9 : 5.6) * (.6 + .9 * R() * R() + .2) * Math.max(1, Math.pow(gr, .35)); ap.push(x, y + d * (alto ? .42 : .24), z); ad.push(d * (alto ? 1.15 : 1.25), 0, alto ? 1 : 0, R()); k++; if (k % 20000 === 0) await new Promise(r2 => setTimeout(r2)); }
+          const alto = s.strati && p < .9 && R() < .55 || s.muro && R() < .12 || s.conifere && R() < .82; const d = (alto ? 9 : 5.6) * (.6 + .9 * R() * R() + .2) * Math.max(1, Math.pow(gr, .35)); ap.push(x, y + d * (alto ? .42 : .24), z); ad.push(d * (alto ? 1.15 : 1.25), 0, alto ? 1 : 0, R()); k++; if (k % 20000 === 0) await new Promise(r2 => setTimeout(r2)); }
         const ag = new T.BufferGeometry(); ag.setAttribute('position', new T.BufferAttribute(new Float32Array(ap), 3)); ag.setAttribute('dati', new T.BufferAttribute(new Float32Array(ad), 4)); const am = new T.Points(ag, mA); am.frustumCulled = false; g.add(am); }
       return mondo[id] = { id, s, C, g, tH, tC, eye, mira, dir, n, pronto: false };
     }
     function applica(m) {
       const s = m.s, az = s.sole[0] * Math.PI / 180, al = s.sole[1] * Math.PI / 180; S = m; u.tH.value = m.tH; u.tC.value = m.tC; u.uL.value = s.km * 1000; u.uA.value = (s.max - s.min) * 1.03; u.uSol.value.set(Math.sin(az) * Math.cos(al), Math.sin(al), -Math.cos(az) * Math.cos(al));
-      const V = (k, v) => u[k].value.set(...v); V('uSolC', s.solC); V('uCie', s.cie); V('uCie2', s.cie2); V('uSuo', s.suolo); V('uSuo2', s.suolo2); V('uRoc', s.roccia); u.uSolI.value = s.solI; u.uAmb.value = s.amb; u.uFos.value = s.foschia; u.uNebD.value = s.nebD; u.uNeb.value.set(...s.neb); u.uEsp.value = s.esp; u.uAcqua.value = s.acqua || -1e4; u.uNeve.value.set(...(s.neve || [0, 0])); u.uBosco.value = s.bosco; u.uStrati.value = s.strati || 0; u.uGr.value = s.gr || s.km / 5;
+      const V = (k, v) => u[k].value.set(...v); V('uSolC', s.solC); V('uCie', s.cie); V('uCie2', s.cie2); V('uSuo', s.suolo); V('uSuo2', s.suolo2); V('uRoc', s.roccia); V('uFondo', s.fondo || [.030, .060, .052]); u.uSolI.value = s.solI; u.uAmb.value = s.amb; u.uFos.value = s.foschia; u.uNebD.value = s.nebD; u.uNeb.value.set(...s.neb); u.uEsp.value = s.esp; u.uAcqua.value = s.acqua || -1e4; u.uNeve.value.set(...(s.neve || [0, 0])); u.uBosco.value = s.bosco; u.uStrati.value = s.strati || 0; u.uGr.value = s.gr || s.km / 5;
       if (!m.pronto) { m.rt = new T.WebGLRenderTarget(m.n, m.n, { type: T.HalfFloatType, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }); u.tP.value = null; passa(mP, m.rt); m.pronto = true; } u.tP.value = m.rt.texture;
       scena.clear(); scena.add(m.g); cam.near = s.km * 1.2; cam.far = s.km * 4200;
     }

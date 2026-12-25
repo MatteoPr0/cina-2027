@@ -1,13 +1,16 @@
 # Cina 2027, Matteo & Linda
 
-Quattro itinerari di due settimane in Cina con volo diretto da Milano Malpensa, fra metà maggio e metà giugno 2027. Ogni percorso si adatta a quattro finestre di partenza: date, voli, meteo e conti cambiano insieme.
+Cinque itinerari di due settimane in Cina con volo diretto da Milano Malpensa, tutti sotto i 2.000 € a testa, fra metà maggio e metà giugno 2027. Ogni percorso si adatta a quattro finestre di partenza: date, voli, meteo e conti cambiano insieme.
 
-| Percorso | Tappe | Giorni |
-|---|---|---|
-| L'Impero e il Futuro | Pechino, Xi'an, Chengdu, Shanghai | 14 |
-| Pietra, Nebbia e Neon | Chengdu, Chongqing, Fenghuang, Zhangjiajie, Pechino | 14 |
-| Sotto le Nuvole del Sud | Chengdu, Lijiang, Shangri-La, Dali | 13 |
-| Carso, Giardini e Fiumi | Shanghai, Huangshan, Hangzhou, Yangshuo, Hong Kong | 14 |
+| Percorso | Tappe | Giorni | Stima a testa |
+|---|---|---|---|
+| L'Impero e il Futuro | Pechino, Xi'an, Chengdu, Shanghai | 14 | 1.950 € |
+| Pietra, Nebbia e Neon | Chengdu, Chongqing, Fenghuang, Furong, Zhangjiajie, Pechino | 14 | 1.860 € |
+| Sotto le Nuvole del Sud | Chengdu, Lijiang, Shangri-La, Dali | 13 | 1.710 € |
+| I Laghi del Cielo | Chengdu, Jiuzhaigou, Huanglong, Emei, Leshan, Chongqing | 13 | 1.630 € |
+| Carso, Terrazze e Giardini | Guilin, Yangshuo, Longji, Hangzhou, Huangshan, Shanghai | 13 | 1.910 € |
+
+Stime in stile Comodo, senza extra. Ogni voce è elencata in `conto`, dentro `js/dati.js`: cambiando una cifra lì si aggiornano totali, tabella e abaco.
 
 ## Com'è fatto
 
@@ -17,7 +20,7 @@ Sito statico su GitHub Pages, senza build né servizi esterni.
 - `css/stile.css`: colori, caratteri, animazioni
 - `js/dati.js`: percorsi, tappe, voli, finestre, prezzi, cambio. **È il file da modificare per cambiare il viaggio**
 - `js/app.js`: interfaccia
-- `js/terra.js`: i quattro paesaggi 3D di apertura (Muraglia, Zhangjiajie, Drago di Giada, fiume Li)
+- `js/terra.js`: i cinque paesaggi 3D di apertura (Muraglia, Zhangjiajie, Drago di Giada, Lago Lungo del Jiuzhaigou, fiume Li)
 - `js/atlante.js`: la mappa in rilievo e il volo lungo la rotta
 - `js/abaco.js`: l'abaco 3D del budget
 - `js/lib/three.min.js`: three.js, solo le parti usate (licenza MIT)
@@ -38,4 +41,4 @@ Se il dispositivo non ha una scheda grafica adatta la pagina usa le immagini fis
 
 ## Da ricontrollare prima di prenotare
 
-Gli orari dei voli sono quelli dell'estate 2026: l'orario 2027 non è ancora uscito. I prezzi sono stime. Dati verificati il 25 dicembre 2026.
+Gli orari dei voli sono quelli dell'estate 2026: l'orario 2027 non è ancora uscito. I prezzi sono stime. La funivia principale del Monte Tianmen è chiusa dal 13 ottobre 2026 e quella grande dell'Emei è in rifacimento fino al 2027. Dati verificati il 25 dicembre 2026.

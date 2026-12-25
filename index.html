@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cina 2027, Matteo e Linda</title>
-<meta name="description" content="Quattro viaggi in Cina di due settimane con volo diretto da Milano Malpensa, tra metà maggio e metà giugno 2027.">
+<meta name="description" content="Cinque viaggi in Cina di due settimane, tutti sotto i 2.000 euro a testa, con volo diretto da Milano Malpensa, tra metà maggio e metà giugno 2027.">
 <meta name="theme-color" content="#0D1518">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cina 2027, Matteo e Linda">
-<meta property="og:description" content="Quattro viaggi di due settimane con volo diretto da Malpensa.">
+<meta property="og:description" content="Cinque viaggi di due settimane con volo diretto da Malpensa, sotto i 2.000 euro a testa.">
 <meta property="og:image" content="https://matteopr0.github.io/cina-2027/foto/anteprima.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%23C8402B'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='serif' font-size='42' fill='%23FBF1DA'%3E%E6%97%85%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="font/kaisei-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +31,7 @@
   <div class="quadro" id="quadro"><canvas id="paesaggio" role="img" aria-label=""></canvas></div>
   <div class="titolo">
     <h1>Due settimane verso Est</h1>
-    <p>Matteo e Linda, primavera 2027. Quattro viaggi completi in Cina, tutti con volo diretto da Malpensa.</p>
+    <p>Matteo e Linda, primavera 2027. Cinque viaggi completi in Cina, con volo diretto da Malpensa e meno di 2.000 euro a testa.</p>
     <a class="btn" href="#percorsi">Scegli il percorso</a>
   </div>
   <div class="colonna" aria-hidden="true"><span>万</span><span>里</span><span>同</span><span>行</span><i class="sig">旅</i></div>
@@ -40,7 +40,7 @@
 
 <section class="scuro" id="percorsi">
   <div class="dentro">
-    <div class="testa"><span class="pen" aria-hidden="true">四条路</span><div><h2>Quattro strade, scegline una</h2><p>Paesaggio, mappa, giorni e conti cambiano insieme alla rotta.</p></div></div>
+    <div class="testa"><span class="pen" aria-hidden="true">五条路</span><div><h2>Cinque strade, scegline una</h2><p>Tutte sotto i 2.000 euro a testa, due sotto i 1.800. Paesaggio, mappa, giorni e conti cambiano insieme alla rotta.</p></div></div>
     <div class="pannelli" id="rotoli" role="radiogroup" aria-label="Percorso"></div>
     <div class="quando"><h3 id="q-t">Quando partite?</h3><div class="finestre" id="finestre" role="radiogroup" aria-labelledby="q-t"></div><p id="fin-nota"></p></div>
   </div>
@@ -49,9 +49,12 @@
 <section class="carta" id="confronto">
   <div class="dentro">
     <div class="giudizio" id="giudizio"></div>
-    <h3>Le quattro rotte, nelle date che avete scelto</h3>
+    <h3>Le cinque rotte, nelle date che avete scelto</h3>
     <div class="scorri"><table class="cfr" id="cfr"></table></div>
-    <p class="piccolo">Pioggia: giorni con almeno 5 mm su 14, media 2016–2025 (NASA POWER) pesata sulle notti in ogni tappa. Il costo è una stima a testa, stile Boutique, senza extra.</p>
+    <p class="piccolo">Pioggia: giorni con almeno 5 mm su 14, media 2016–2025 (NASA POWER) pesata sulle notti in ogni tappa. Il costo è una stima a testa, stile Comodo, senza extra: il dettaglio è nella sezione Budget.</p>
+    <div class="tour"><h3>E i viaggi di gruppo?</h3><p>Abbiamo confrontato i programmi di SiVola, WeRoad e Avventure nel Mondo. Le tappe che ricorrono sono le stesse, e da loro arrivano la sosta a Furong e la notte sull’Emei. Il prezzo no: con voli, cassa comune e pasti si va da 3.300 a 3.700 euro. In più danno un coordinatore e un gruppo, che qui non ci sono.</p>
+    <div class="scorri"><table class="gruppi" id="gruppi"></table></div>
+    <p class="piccolo">Pagine lette il 25 dicembre 2026. La colonna “tutto compreso” è una nostra stima: aggiunge circa 700 euro di volo e 270 di pasti dove non sono inclusi.</p></div>
   </div>
 </section>
 
@@ -78,7 +81,7 @@
     <div class="testa"><span class="pen" aria-hidden="true">择日</span><div><h2>Le date e il tempo che farà</h2><p id="dt-sub"></p></div></div>
     <div class="almanacco">
       <div class="mesi" id="mesi"></div>
-      <div class="clima"><h3>Il clima, tappa per tappa</h3><div id="clima"></div><p class="piccolo">Massima e minima media di giorno e notte. Ogni goccia è un giorno su 14 con almeno 5 mm di pioggia. Medie 2016–2025 nelle stesse date, dati NASA POWER; per Zhangjiajie e Huangshan le temperature sono quelle in quota.</p></div>
+      <div class="clima"><h3>Il clima, tappa per tappa</h3><div id="clima"></div><p class="piccolo">Massima e minima media di giorno e notte. Ogni goccia è un giorno su 14 con almeno 5 mm di pioggia. Medie 2016–2025 nelle stesse date, dati NASA POWER; per Zhangjiajie e Huangshan le temperature sono quelle in quota, per Emei e Leshan quelle a valle.</p></div>
     </div>
   </div>
 </section>
@@ -97,10 +100,11 @@
   <div class="dentro">
     <div class="testa"><span class="pen" aria-hidden="true">算盘</span><div><h2>Quanto costa, sull’abaco</h2><p>Stima a testa, dividendo la camera doppia. Cambia stile o aggiungi un extra e guarda muoversi le perle.</p></div></div>
     <div class="conti">
-      <div class="abaco"><canvas id="abaco" role="img" aria-label="Abaco cinese che segna il totale"></canvas><p class="tot"><strong id="tot"></strong> <span id="tot2"></span></p></div>
+      <div class="abaco"><canvas id="abaco" role="img" aria-label="Abaco cinese che segna il totale"></canvas><p class="tot"><strong id="tot"></strong> <span id="tot2"></span></p><p class="tetto" id="tetto"></p></div>
       <div>
         <div class="stili" id="stili" role="radiogroup" aria-label="Stile di viaggio"></div>
         <div class="voci" id="voci"></div>
+        <details class="conto"><summary>Da dove viene il conto</summary><div id="dettaglio"></div><p class="piccolo">Stile Comodo: doppie da 3–4 stelle, treni in seconda classe, voli diretti. Cambio 7,15 yuan per euro. I voli di maggio e giugno 2027 non sono ancora tutti in vendita: la cifra viene dalle tariffe dirette già pubblicate, con un margine. Souvenir ed extra sono esclusi.</p></details>
         <h3>Extra</h3>
         <div class="extra" id="extra"></div>
       </div>

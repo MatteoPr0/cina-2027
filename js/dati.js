@@ -1,11 +1,42 @@
 /* Dati del viaggio: finestre, voli, tappe, rotte. Tutto il resto della pagina si calcola da qui. */
+/* Fotografie vere: foto/<chiave>.webp grande, foto/<chiave>-s.webp piccola. t didascalia, a autore, d archivio, u pagina originale. */
 const FOTO = {
-  muraglia: { src: 'foto/muraglia.webp', t: 'La Grande Muraglia', s: 'Pechino, torri Ming sul crinale' },
-  zhangjiajie: { src: 'foto/zhangjiajie.webp', t: 'I pilastri di Wulingyuan', s: 'Zhangjiajie, mare di nuvole del mattino' },
-  yunnan: { src: 'foto/yunnan.webp', t: 'Tetti Naxi e Drago di Giada', s: 'Lijiang, 2.400 metri' },
-  chengdu: { src: 'foto/chengdu.webp', t: 'Casa da tè sotto il bambù', s: 'Chengdu, il rito del gaiwan' },
-  guilin: { src: 'foto/guilin.webp', t: 'I picchi sul fiume Li', s: 'Yangshuo, prima luce' },
-  shanghai: { src: 'foto/shanghai.webp', t: 'Pudong dal Bund', s: 'Shanghai, ora blu' }
+  pek: { t: 'La Città Proibita dalla collina di Jingshan', a: 'Da Na', d: 'Pexels', u: 'https://www.pexels.com/photo/34470893/', w: 1920, h: 1440 },
+  pek2: { t: 'Tetti imperiali al tramonto', a: 'biravencrow', d: 'Pexels', u: 'https://www.pexels.com/photo/39458150/', w: 1920, h: 1440 },
+  muro: { t: 'La Grande Muraglia sui crinali, a nord di Pechino', a: 'Stijn Dijkstra', d: 'Pexels', u: 'https://www.pexels.com/photo/18709771/', w: 1920, h: 1169 },
+  muro2: { t: 'La Grande Muraglia nell’ora d’oro', a: 'Shuping Zhao', d: 'Pexels', u: 'https://www.pexels.com/photo/37065039/', w: 1920, h: 1235 },
+  xiy: { t: 'L’Esercito di Terracotta', a: 'Maciej Cisowski', d: 'Pexels', u: 'https://www.pexels.com/photo/11105685/', w: 1920, h: 1280 },
+  xiy2: { t: 'Sulle mura Ming di Xi’an', a: 'Rain Lu', d: 'Pexels', u: 'https://www.pexels.com/photo/28678711/', w: 1920, h: 1440 },
+  ctu: { t: 'Panda alla base di Chengdu', a: 'Ningyu', d: 'Unsplash', u: 'https://unsplash.com/photos/K22SK31G-QM', w: 1300, h: 1950 },
+  ctu2: { t: 'Il ponte Anshun sul fiume Jin, Chengdu', a: 'xiavil', d: 'Pexels', u: 'https://www.pexels.com/photo/35557996/', w: 1920, h: 1080 },
+  pvg: { t: 'Tramonto sullo Huangpu, Shanghai', a: 'Yudi Ding', d: 'Pexels', u: 'https://www.pexels.com/photo/38218977/', w: 1920, h: 1080 },
+  pvg2: { t: 'Pudong di notte dal Bund', a: 'Wolfram K', d: 'Pexels', u: 'https://www.pexels.com/photo/745243/', w: 1920, h: 1282 },
+  ckg: { t: 'Hongyadong e il ponte Qiansimen, Chongqing', a: 'Lin', d: 'Pexels', u: 'https://www.pexels.com/photo/35439708/', w: 1920, h: 1280 },
+  ckg2: { t: 'Chongqing dove si incontrano i due fiumi', a: 'Liuuu', d: 'Pexels', u: 'https://www.pexels.com/photo/32630838/', w: 1920, h: 1280 },
+  fhg: { t: 'Tramonto sui ponti di Fenghuang', a: 'phantran', d: 'Pexels', u: 'https://www.pexels.com/photo/33672248/', w: 1920, h: 1280 },
+  fhg2: { t: 'Le palafitte di Fenghuang di notte', a: 'phantran', d: 'Pexels', u: 'https://www.pexels.com/photo/33665245/', w: 1920, h: 1280 },
+  dyg: { t: 'I pilastri di Zhangjiajie', a: 'David Tran', d: 'Pexels', u: 'https://www.pexels.com/photo/34683510/', w: 1920, h: 1280 },
+  dyg2: { t: 'Zhangjiajie nella nebbia', a: 'eevnull', d: 'Pexels', u: 'https://www.pexels.com/photo/37300268/', w: 1300, h: 1733 },
+  dyg3: { t: 'Le guglie di Wulingyuan', a: 'David Tran', d: 'Pexels', u: 'https://www.pexels.com/photo/34683501/', w: 1920, h: 1280 },
+  ljg: { t: 'Il Monte Nevoso del Drago di Giada', a: 'Bouxin', d: 'Pexels', u: 'https://www.pexels.com/photo/36903829/', w: 1920, h: 1536 },
+  ljg2: { t: 'I tetti di Lijiang al crepuscolo', a: 'Franklin David', d: 'Pexels', u: 'https://www.pexels.com/photo/8936979/', w: 1920, h: 1186 },
+  ljg3: { t: 'Il Drago di Giada si riflette nello Stagno del Drago Nero', a: 'Feng He', d: 'Pexels', u: 'https://www.pexels.com/photo/38443928/', w: 1300, h: 1733 },
+  tlg: { t: 'Le rapide della Gola della Tigre', a: 'Xiaoxian', d: 'Pexels', u: 'https://www.pexels.com/photo/36875562/', w: 1920, h: 1280 },
+  tlg2: { t: 'Lo Yangtze stretto fra le pareti', a: 'Xiaoxian', d: 'Pexels', u: 'https://www.pexels.com/photo/36875818/', w: 1300, h: 1950 },
+  dig: { t: 'Il monastero di Songzanlin al tramonto', a: 'Richard Chen', d: 'Pexels', u: 'https://www.pexels.com/photo/38086585/', w: 1920, h: 1279 },
+  dig2: { t: 'Songzanlin nella foschia del mattino', a: 'Franklin David', d: 'Pexels', u: 'https://www.pexels.com/photo/8936981/', w: 1920, h: 1280 },
+  dlu: { t: 'L’isolotto di Xiaoputuo sul lago Erhai', a: 'doing-be', d: 'Pexels', u: 'https://www.pexels.com/photo/36535752/', w: 1920, h: 1080 },
+  dlu2: { t: 'Le Tre Pagode di Dali', a: 'William Xin', d: 'Pexels', u: 'https://www.pexels.com/photo/39175542/', w: 1300, h: 1950 },
+  hsn: { t: 'Nuvole fra le cime di Huangshan', a: 'Sam Lim', d: 'Pexels', u: 'https://www.pexels.com/photo/1586205/', w: 1920, h: 1280 },
+  hsn2: { t: 'Hongcun al crepuscolo', a: '易雨白林', d: 'Unsplash', u: 'https://unsplash.com/photos/MpIoPBR42qg', w: 1920, h: 1293 },
+  hgh: { t: 'Ora d’oro sul Lago dell’Ovest', a: '', d: 'Pexels', u: 'https://www.pexels.com/photo/11798482/', w: 1920, h: 1137 },
+  hgh2: { t: 'La pagoda Leifeng sul Lago dell’Ovest', a: 'Leon Huang', d: 'Pexels', u: 'https://www.pexels.com/photo/7532194/', w: 1920, h: 1276 },
+  kwl: { t: 'Il fiume Li dalla collina di Xianggong', a: 'Daniel Höhe', d: 'Unsplash', u: 'https://unsplash.com/photos/bXHHjxFLw58', w: 1920, h: 1257 },
+  kwl2: { t: 'Pescatore con i cormorani sul fiume Li', a: 'Kevin Yung', d: 'Pexels', u: 'https://www.pexels.com/photo/35920369/', w: 1920, h: 1313 },
+  kwl3: { t: 'I coni di Yangshuo al tramonto', a: 'wonderofhisworld', d: 'Pexels', u: 'https://www.pexels.com/photo/40905814/', w: 1920, h: 1440 },
+  hkg: { t: 'Victoria Harbour al crepuscolo', a: 'Komod Ayal', d: 'Pexels', u: 'https://www.pexels.com/photo/18093534/', w: 1920, h: 1080 },
+  hkg2: { t: 'I battelli nel porto di Hong Kong', a: 'Ana Benet', d: 'Pexels', u: 'https://www.pexels.com/photo/8243387/', w: 1920, h: 1321 },
+  hkg3: { t: 'Neon a Hong Kong', a: 'lf.Franciz', d: 'Unsplash', u: 'https://unsplash.com/photos/wIZpOCdTb8I', w: 1300, h: 1949 }
 };
 
 const FINESTRE = [
@@ -28,26 +59,26 @@ const VOLI = [
 ];
 
 const TAPPE = {
-  pek: { n: 'Pechino', h: '北京', q: 45, d: 'La Città Proibita, il silenzio degli hutong alle sette del mattino e la Muraglia a Jinshanling, lontano dai pullman.', c: 'Anatra laccata da Siji Minfu, zhajiangmian e jianbing a colazione.' },
-  xiy: { n: 'Xi’an', h: '西安', q: 405, d: 'L’Esercito di Terracotta appena aprono i cancelli e il giro in bici sui 14 km delle mura Ming al tramonto.', c: 'Biangbiang noodles tirati a mano, roujiamo e spiedini al cumino nel quartiere musulmano.' },
-  ctu: { n: 'Chengdu', h: '成都', q: 500, d: 'La città più lenta della Cina: panda all’apertura del parco, case da tè sotto il bambù, mahjong ovunque.', c: 'Mapo tofu, dan dan noodles, hotpot al pepe del Sichuan e tè al gelsomino nel gaiwan.' },
-  pvg: { n: 'Shanghai', h: '上海', q: 4, d: 'Platani e ville Art Déco nella Concessione Francese, le torri di Pudong accese al crepuscolo.', c: 'Xiaolongbao al granchio da Jia Jia Tang Bao e cena vista Huangpu.' },
-  dyg: { n: 'Zhangjiajie', h: '张家界', q: 330, d: 'Tremila pilastri di quarzite che escono dalle nuvole, e la porta naturale del Monte Tianmen.', c: 'Sanxiaguo, lo stufato Tujia in pentola di ferro, e pesce di fiume piccante.' },
-  fhg: { n: 'Fenghuang', h: '凤凰', q: 350, d: 'La città della Fenice: palafitte di legno sul fiume Tuojiang, magiche all’alba prima dei gruppi.', c: 'Anatra in stile Miao e caramelle allo zenzero tirate a mano.' },
-  ckg: { n: 'Chongqing', h: '重庆', q: 250, d: 'Una metropoli a strati sopra due fiumi: piazze al 22° piano, monorotaia dentro un palazzo, funivia sullo Yangtze.', c: 'Xiaomian a colazione e hotpot a nove scomparti la sera.' },
-  ljg: { n: 'Lijiang', h: '丽江', q: 2400, d: 'Canali d’acqua di ghiacciaio e cortili Naxi a Shuhe, più quieta del centro, sotto i 5.596 m del Drago di Giada.', c: 'Hotpot di funghi selvatici e formaggio rubing alla piastra.' },
-  tlg: { n: 'Gola della Tigre', h: '虎跳峡', q: 1900, d: 'Lo Yangtze stretto fra due pareti di tremila metri. Si visita la gola superiore: il sentiero alto oggi è chiuso.', c: 'Pranzo semplice a Qiaotou, prima di salire a Shangri-La.' },
-  dig: { n: 'Shangri-La', h: '香格里拉', q: 3280, d: 'Il bordo dell’altopiano tibetano: il monastero di Songzanlin, ruote di preghiera, rododendri in fiore.', c: 'Hotpot di yak, focaccia d’orzo e tè al burro.' },
-  dlu: { n: 'Dali', h: '大理', q: 1980, d: 'Il lago Erhai in bici elettrica, i borghi Bai imbiancati a calce e i monti Cangshan alle spalle.', c: 'Pesce del lago con prugne acide e rushan alla rosa.' },
-  hsn: { n: 'Huangshan', h: '黄山', q: 1700, d: 'Il Monte Giallo di mille anni di pittura. Si dorme in vetta per vedere l’alba sopra le nuvole.', c: 'Pesce mandarino dell’Anhui e tè verde Maofeng.' },
-  hgh: { n: 'Hangzhou', h: '杭州', q: 10, d: 'Il Lago dell’Ovest: ponti ad arco, salici, pagode e barche a remi. Il giardino di tutta la poesia cinese.', c: 'Maiale dongpo, gamberi al tè Longjing.' },
-  kwl: { n: 'Yangshuo', h: '阳朔', q: 150, d: 'Coni di calcare che spuntano dalle risaie, zattere di bambù sullo Yulong, chilometri in bici elettrica.', c: 'Guilin mifen e pesce alla birra.' },
-  hkg: { n: 'Hong Kong', h: '香港', q: 20, d: 'Star Ferry al tramonto, tram a due piani, il Peak e i sentieri sull’oceano a mezz’ora dai grattacieli.', c: 'Dim sum nei cestini di bambù e oca arrosto.' }
+  pek: { f: ['pek', 'muro', 'pek2'], n: 'Pechino', h: '北京', q: 45, d: 'La Città Proibita, il silenzio degli hutong alle sette del mattino e la Muraglia a Jinshanling, lontano dai pullman.', c: 'Anatra laccata da Siji Minfu, zhajiangmian e jianbing a colazione.' },
+  xiy: { f: ['xiy', 'xiy2'], n: 'Xi’an', h: '西安', q: 405, d: 'L’Esercito di Terracotta appena aprono i cancelli e il giro in bici sui 14 km delle mura Ming al tramonto.', c: 'Biangbiang noodles tirati a mano, roujiamo e spiedini al cumino nel quartiere musulmano.' },
+  ctu: { f: ['ctu2', 'ctu'], n: 'Chengdu', h: '成都', q: 500, d: 'La città più lenta della Cina: panda all’apertura del parco, case da tè sotto il bambù, mahjong ovunque.', c: 'Mapo tofu, dan dan noodles, hotpot al pepe del Sichuan e tè al gelsomino nel gaiwan.' },
+  pvg: { f: ['pvg', 'pvg2'], n: 'Shanghai', h: '上海', q: 4, d: 'Platani e ville Art Déco nella Concessione Francese, le torri di Pudong accese al crepuscolo.', c: 'Xiaolongbao al granchio da Jia Jia Tang Bao e cena vista Huangpu.' },
+  dyg: { f: ['dyg', 'dyg2', 'dyg3'], n: 'Zhangjiajie', h: '张家界', q: 330, d: 'Tremila pilastri di quarzite che escono dalle nuvole, e la porta naturale del Monte Tianmen.', c: 'Sanxiaguo, lo stufato Tujia in pentola di ferro, e pesce di fiume piccante.' },
+  fhg: { f: ['fhg', 'fhg2'], n: 'Fenghuang', h: '凤凰', q: 350, d: 'La città della Fenice: palafitte di legno sul fiume Tuojiang, magiche all’alba prima dei gruppi.', c: 'Anatra in stile Miao e caramelle allo zenzero tirate a mano.' },
+  ckg: { f: ['ckg', 'ckg2'], n: 'Chongqing', h: '重庆', q: 250, d: 'Una metropoli a strati sopra due fiumi: piazze al 22° piano, monorotaia dentro un palazzo, funivia sullo Yangtze.', c: 'Xiaomian a colazione e hotpot a nove scomparti la sera.' },
+  ljg: { f: ['ljg', 'ljg2', 'ljg3'], n: 'Lijiang', h: '丽江', q: 2400, d: 'Canali d’acqua di ghiacciaio e cortili Naxi a Shuhe, più quieta del centro, sotto i 5.596 m del Drago di Giada.', c: 'Hotpot di funghi selvatici e formaggio rubing alla piastra.' },
+  tlg: { f: ['tlg', 'tlg2'], n: 'Gola della Tigre', h: '虎跳峡', q: 1900, d: 'Lo Yangtze stretto fra due pareti di tremila metri. Si visita la gola superiore: il sentiero alto oggi è chiuso.', c: 'Pranzo semplice a Qiaotou, prima di salire a Shangri-La.' },
+  dig: { f: ['dig', 'tlg2', 'dig2'], n: 'Shangri-La', h: '香格里拉', q: 3280, d: 'Il bordo dell’altopiano tibetano: il monastero di Songzanlin, ruote di preghiera, rododendri in fiore.', c: 'Hotpot di yak, focaccia d’orzo e tè al burro.' },
+  dlu: { f: ['dlu', 'dlu2'], n: 'Dali', h: '大理', q: 1980, d: 'Il lago Erhai in bici elettrica, i borghi Bai imbiancati a calce e i monti Cangshan alle spalle.', c: 'Pesce del lago con prugne acide e rushan alla rosa.' },
+  hsn: { f: ['hsn', 'hsn2'], n: 'Huangshan', h: '黄山', q: 1700, d: 'Il Monte Giallo di mille anni di pittura. Si dorme in vetta per vedere l’alba sopra le nuvole.', c: 'Pesce mandarino dell’Anhui e tè verde Maofeng.' },
+  hgh: { f: ['hgh', 'hgh2'], n: 'Hangzhou', h: '杭州', q: 10, d: 'Il Lago dell’Ovest: ponti ad arco, salici, pagode e barche a remi. Il giardino di tutta la poesia cinese.', c: 'Maiale dongpo, gamberi al tè Longjing.' },
+  kwl: { f: ['kwl', 'kwl2', 'kwl3'], n: 'Yangshuo', h: '阳朔', q: 150, d: 'Coni di calcare che spuntano dalle risaie, zattere di bambù sullo Yulong, chilometri in bici elettrica.', c: 'Guilin mifen e pesce alla birra.' },
+  hkg: { f: ['hkg', 'hkg2', 'hkg3'], n: 'Hong Kong', h: '香港', q: 20, d: 'Star Ferry al tramonto, tram a due piani, il Peak e i sentieri sull’oceano a mezz’ora dai grattacieli.', c: 'Dim sum nei cestini di bambù e oca arrosto.' }
 };
 
 const ROTTE = [
   {
-    id: 'classica', nome: 'L’Impero e il Futuro', cjk: '京川沪', pregio: 'La prima volta ideale', acc: '#A62F22', acc2: '#F3DCD2',
+    id: 'classica', foto: 'muro2', luogo: 'La Muraglia a Jinshanling', nome: 'L’Impero e il Futuro', cjk: '京川沪', pregio: 'La prima volta ideale', acc: '#A62F22', acc2: '#F3DCD2',
     giorni: 14, out: 'pek', ret: 'pvg-ca', stops: ['pek', 'xiy', 'ctu', 'pvg'], ritmo: 'Equilibrato', max: 680,
     prezzo: '620–780 €', bigl: 'Un solo biglietto Air China multitratta: Milano–Pechino e Shanghai–Milano.',
     perche: 'Muraglia, Esercito di Terracotta, panda e Shanghai con quattro basi soltanto. I voli partono tutti i giorni, quindi funziona in qualsiasi finestra, ed è la rotta con meno pioggia.',
@@ -60,7 +91,7 @@ const ROTTE = [
     costi: { volo: 700, hotel: 490, treni: 240, cibo: 300, ingressi: 170 },
     extra: [['Driver privato per Jinshanling all’alba', 95], ['Prima classe sui treni veloci', 75], ['Cena d’anatra e casa da tè privata', 85], ['Camera fino a sera l’ultimo giorno', 55]],
     capitoli: [
-      { s: 'pek', foto: 'muraglia', n: 3, dove: 'Hutong di Gulou, zona Dongcheng', g: [
+      { s: 'pek', n: 3, dove: 'Hutong di Gulou, zona Dongcheng', g: [
         ['Decollo da Malpensa', 'CA950 dal Terminal 1 alle 13:30. Notte a bordo, già sul fuso di Pechino (+6 ore).', 'Volo · 10h 10'],
         ['Hutong, Tempio dei Lama e Jingshan', 'Si atterra alle 05:40. Valigie in hotel, colazione negli hutong di Wudaoying e tramonto sui tetti della Città Proibita dalla collina di Jingshan.', 'Ritmo lento, c’è il fuso'],
         ['La Muraglia a Jinshanling', 'Partenza alle 7. Si cammina sul crinale fra torri Ming e boschi. Se il tempo non regge, Mutianyu ha la funivia. La sera, anatra laccata.', '6–8 km a piedi'],
@@ -70,12 +101,12 @@ const ROTTE = [
         ['Treno per Xi’an e mura in bici', 'Quattro ore e venti di treno veloce. Nel tardo pomeriggio il giro completo delle mura Ming in bicicletta.', 'Treno · 4h 20'],
         ['Esercito di Terracotta e Grande Moschea', 'Alle fosse per le 8:30, prima dei gruppi. Pomeriggio nei cortili di legno della moschea e cena di strada nel quartiere musulmano.', 'Mezza giornata fuori città']
       ] },
-      { s: 'ctu', foto: 'chengdu', n: 3, dove: 'Taikoo Li o vicino al monastero Wenshu', g: [
+      { s: 'ctu', n: 3, dove: 'Taikoo Li o vicino al monastero Wenshu', g: [
         ['Oltre i monti Qinling, poi tè', 'Tre ore e mezza di treno per Chengdu. Pomeriggio in poltrona di bambù alla casa da tè Heming, nel Parco del Popolo.', 'Treno · 3h 30'],
         ['Panda all’alba e monastero Wenshu', 'Alla Base dei Panda per le 7:30, quando mangiano e fa fresco. Pomeriggio fra cortili, templi e spezie.', 'Sveglia presto'],
         ['Il Buddha di Leshan', 'Un’ora di treno e si arriva ai piedi del Buddha di 71 metri scavato nella roccia. In alternativa i sentieri taoisti del Qingcheng.', 'Treno · 1h']
       ] },
-      { s: 'pvg', foto: 'shanghai', n: 3, dove: 'Ex Concessione Francese, Xuhui', g: [
+      { s: 'pvg', n: 3, dove: 'Ex Concessione Francese, Xuhui', g: [
         ['Volo per Shanghai e Bund', 'Volo del mattino. Passeggiata sotto i platani di Wukang Road e Bund all’ora blu.', 'Volo · 2h 45'],
         ['Giardini e canali di Suzhou', 'Mezz’ora di treno: il Giardino del Maestro delle Reti, Pingjiang Road e il museo di I. M. Pei.', 'Treno · 25–35 min'],
         ['Pudong, Giardino Yu e museo', 'La vista dalla Shanghai Tower, il tè alla Huxinting e i bronzi del nuovo Museo di Shanghai Est.', 'Giornata in città'],
@@ -91,7 +122,7 @@ const ROTTE = [
     ]
   },
   {
-    id: 'avatar', nome: 'Pietra, Nebbia e Neon', cjk: '蜀渝湘京', pregio: 'La più spettacolare', top: true, acc: '#1F6F62', acc2: '#D6EADF',
+    id: 'avatar', foto: 'dyg3', luogo: 'I pilastri di Zhangjiajie', nome: 'Pietra, Nebbia e Neon', cjk: '蜀渝湘京', pregio: 'La più spettacolare', top: true, acc: '#1F6F62', acc2: '#D6EADF',
     giorni: 14, out: 'tfu', ret: 'pek', stops: ['ctu', 'ckg', 'fhg', 'dyg', 'pek'], ritmo: 'Pieno', max: 1520,
     prezzo: '620–780 €', bigl: 'Un solo biglietto Air China multitratta: Milano–Chengdu e Pechino–Milano.',
     perche: 'Panda, la metropoli verticale di Chongqing, le palafitte di Fenghuang, i pilastri di Zhangjiajie e la Muraglia. Si attraversa la Cina in treno, sempre in avanti, con un solo volo interno.',
@@ -105,7 +136,7 @@ const ROTTE = [
     costi: { volo: 700, hotel: 460, treni: 230, cibo: 270, ingressi: 230 },
     extra: [['Salta-coda per funivie e ascensore Bailong', 70], ['Lodge panoramico a Wulingyuan', 115], ['Crociera notturna e hotpot a Chongqing', 60], ['Driver privato per Jinshanling', 95]],
     capitoli: [
-      { s: 'ctu', foto: 'chengdu', n: 1, dove: 'Vicino al monastero Wenshu', g: [
+      { s: 'ctu', n: 1, dove: 'Vicino al monastero Wenshu', g: [
         ['Decollo da Malpensa', 'CA446 dal Terminal 1 alle 13:00, diretto su Chengdu. Notte a bordo.', 'Volo · 10h 40'],
         ['Tè, vicoli e hotpot', 'Si atterra alle 05:40. Colazione lenta, casa da tè Heming nel Parco del Popolo, vicoli di Kuanzhai e primo hotpot.', 'Ritmo lento, c’è il fuso']
       ] },
@@ -116,13 +147,13 @@ const ROTTE = [
       { s: 'fhg', n: 1, dove: 'Camera sul fiume, a monte del ponte Hongqiao', g: [
         ['In treno fino alla Fenice', 'Circa quattro ore fra gallerie e montagne. A Fenghuang si arriva per vedere accendersi le lanterne sulle palafitte.', 'Treno · circa 4h']
       ] },
-      { s: 'dyg', foto: 'zhangjiajie', n: 3, dove: 'Wulingyuan, ingresso est del parco', g: [
+      { s: 'dyg', n: 3, dove: 'Wulingyuan, ingresso est del parco', g: [
         ['Alba sul fiume, poi verso i pilastri', 'Fenghuang all’alba, senza nessuno. Un’ora di treno, trasferimento a Wulingyuan e passeggiata nel Torrente della Frusta d’Oro.', 'Treno · 1h'],
         ['Yuanjiajie e i pilastri sospesi', 'Dentro alle 7:30: ascensore Bailong nella roccia, il primo ponte sotto il cielo e il pilastro diventato celebre con Avatar.', 'Biglietto valido 4 giorni'],
         ['Tianzi e Yangjiajie', 'Le terrazze di Tianzi al mattino, poi Yangjiajie, la parte più silenziosa. È anche il giorno di riserva se il primo è tutto nebbia.', '10–12 km a piedi'],
         ['Monte Tianmen e volo per Pechino', 'Sette chilometri di funivia dal centro città fino alla Porta del Cielo. L’aeroporto è lì sotto: volo diretto della sera.', 'Volo · 2h 35']
       ] },
-      { s: 'pek', foto: 'muraglia', n: 4, dove: 'Hutong di Gulou, zona Dongcheng', g: [
+      { s: 'pek', n: 4, dove: 'Hutong di Gulou, zona Dongcheng', g: [
         ['Hutong e Jingshan', 'Mattina senza sveglia, Tempio dei Lama, lago Houhai e tramonto sui tetti imperiali da Jingshan.', 'Giorno lento'],
         ['La Muraglia a Jinshanling', 'Il crinale fra torri Ming e boschi, partendo alle 7. La sera, anatra laccata.', '6–8 km a piedi'],
         ['Città Proibita', 'Ingresso al mattino, poi il 798 o una casa da tè. Con questa rotta non cade mai di lunedì, giorno di chiusura.', 'Prenotare 7 giorni prima'],
@@ -139,7 +170,7 @@ const ROTTE = [
     ]
   },
   {
-    id: 'yunnan', nome: 'Sotto le Nuvole del Sud', cjk: '蜀滇藏', pregio: 'Montagna e aria fresca', acc: '#1B5D86', acc2: '#D5E6EF',
+    id: 'yunnan', foto: 'ljg3', luogo: 'Il Drago di Giada, 5.596 m', nome: 'Sotto le Nuvole del Sud', cjk: '蜀滇藏', pregio: 'Montagna e aria fresca', acc: '#1B5D86', acc2: '#D5E6EF',
     giorni: 13, out: 'tfu', ret: 'tfu', stops: ['ctu', 'ljg', 'tlg', 'dig', 'dlu'], ritmo: 'Alpino', max: 3700,
     prezzo: '590–740 €', bigl: 'Andata e ritorno Air China su Chengdu, il biglietto più semplice dei quattro.',
     perche: 'Cortili Naxi, monasteri tibetani, laghi alpini e serate fresche. Dura 13 giorni perché il volo di ritorno da Chengdu non opera di venerdì: si perde un giorno di riempimento e si risparmia un giorno di ferie.',
@@ -154,12 +185,12 @@ const ROTTE = [
     costi: { volo: 650, hotel: 400, treni: 250, cibo: 235, ingressi: 150 },
     extra: [['Cortile Naxi di charme a Shuhe', 90], ['Autista per villaggi tibetani e lago Napa', 85], ['Funivia e ossigeno al Drago di Giada', 45], ['Cena di funghi e tè Pu’er d’annata', 65]],
     capitoli: [
-      { s: 'ctu', foto: 'chengdu', n: 2, dove: 'Vicino al monastero Wenshu', g: [
+      { s: 'ctu', n: 2, dove: 'Vicino al monastero Wenshu', g: [
         ['Decollo da Malpensa', 'CA446 dal Terminal 1 alle 13:00, diretto su Chengdu. Notte a bordo.', 'Volo · 10h 40'],
         ['Parco del Popolo e case da tè', 'Si atterra alle 05:40. Colazione lenta, tè al gelsomino alla Heming e vicoli di Kuanzhai.', 'Ritmo lento, c’è il fuso'],
         ['Panda all’alba e Wenshu', 'Alla Base dei Panda per le 7:30. Pomeriggio fra monastero, spezie e cucina del Sichuan.', 'Sveglia presto']
       ] },
-      { s: 'ljg', foto: 'yunnan', n: 3, dove: 'Shuhe o Baisha, non il centro', g: [
+      { s: 'ljg', n: 3, dove: 'Shuhe o Baisha, non il centro', g: [
         ['Sull’altopiano', 'Un’ora e mezza di volo e si atterra a 2.400 metri, fra tetti di legno e la parete innevata.', 'Volo · 1h 25'],
         ['Baisha in bici elettrica', 'Villaggi Naxi, affreschi Ming e lago del Drago Nero. Sforzo leggero: è il giorno di acclimatazione.', 'Si dorme a 2.400 m'],
         ['I prati del Drago di Giada', 'Funivia ai pascoli degli yak e camminata in quota, poi si torna a dormire in basso. La stazione a 4.500 metri è facoltativa.', 'Si sale, si dorme basso']
@@ -185,7 +216,7 @@ const ROTTE = [
     ]
   },
   {
-    id: 'acque', nome: 'Carso, Giardini e Fiumi', cjk: '沪徽桂港', pregio: 'La più poetica', acc: '#3D4A57', acc2: '#DEE4E4',
+    id: 'acque', foto: 'kwl2', luogo: 'Il fiume Li a Xingping', nome: 'Carso, Giardini e Fiumi', cjk: '沪徽桂港', pregio: 'La più poetica', acc: '#3D4A57', acc2: '#DEE4E4',
     giorni: 14, out: 'pvg-mu', ret: 'hkg', stops: ['pvg', 'hsn', 'hgh', 'kwl', 'hkg'], ritmo: 'Vario', max: 1860,
     prezzo: '750–950 €', bigl: 'Due compagnie diverse, quindi due biglietti di sola andata: confrontate il prezzo prima di innamorarvene.',
     perche: 'La Cina dei dipinti a inchiostro: i giardini di Suzhou, l’alba sopra le nuvole del Monte Giallo, il Lago dell’Ovest, i coni di calcare di Yangshuo e il porto di Hong Kong per finire.',
@@ -199,7 +230,7 @@ const ROTTE = [
     costi: { volo: 850, hotel: 550, treni: 240, cibo: 320, ingressi: 180 },
     extra: [['Hotel in vetta a Huangshan', 140], ['Zattera privata sullo Yulong e bici', 60], ['Boutique hotel fra i picchi a Yangshuo', 115], ['Cena su un rooftop a Hong Kong', 100]],
     capitoli: [
-      { s: 'pvg', foto: 'shanghai', n: 2, dove: 'Ex Concessione Francese, Xuhui', g: [
+      { s: 'pvg', n: 2, dove: 'Ex Concessione Francese, Xuhui', g: [
         ['Decollo da Malpensa', 'MU244 dal Terminal 1 alle 13:10, diretto su Shanghai. Notte a bordo.', 'Volo · 11h 15'],
         ['Platani e Bund', 'Si atterra alle 06:25. Concessione Francese con calma e Pudong che si accende al crepuscolo.', 'Ritmo lento, c’è il fuso'],
         ['Giardini e canali di Suzhou', 'Mezz’ora di treno: il Giardino del Maestro delle Reti e i vicoli sull’acqua di Pingjiang Road.', 'Treno · 25–35 min']
@@ -211,7 +242,7 @@ const ROTTE = [
       { s: 'hgh', n: 1, dove: 'Riva ovest del lago', g: [
         ['Alba sulle nuvole, sera sul lago', 'L’alba dalla vetta poco dopo le cinque, poi si scende e in un’ora e mezza di treno si è sul Lago dell’Ovest.', 'Treno · 1h 30']
       ] },
-      { s: 'kwl', foto: 'guilin', n: 3, dove: 'Valle dello Yulong, fuori da West Street', g: [
+      { s: 'kwl', n: 3, dove: 'Valle dello Yulong, fuori da West Street', g: [
         ['Barca a remi e volo per Guilin', 'Mattina sul lago e fra le colline del tè Longjing. Nel pomeriggio volo per Guilin e un’ora d’auto fino a Yangshuo.', 'Volo · 2h 25'],
         ['Zattera sullo Yulong', 'La discesa in zattera di bambù e il pomeriggio in bici fra ponti e risaie.', '25 km in bici elettrica'],
         ['Xingping e il fiume Li', 'L’alba dalla collina di Xianggong se il cielo è pulito, poi il panorama della banconota da 20 yuan. È anche il giorno di riserva per la pioggia.', 'Flessibile']

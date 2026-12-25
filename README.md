@@ -11,16 +11,30 @@ Quattro itinerari di due settimane in Cina con volo diretto da Milano Malpensa, 
 
 ## Com'è fatto
 
-Sito statico su GitHub Pages, senza dipendenze né build.
+Sito statico su GitHub Pages, senza build né servizi esterni.
 
 - `index.html`: struttura della pagina
 - `css/stile.css`: colori, caratteri, animazioni
 - `js/dati.js`: percorsi, tappe, voli, finestre, prezzi, cambio. **È il file da modificare per cambiare il viaggio**
 - `js/app.js`: interfaccia
-- `js/paesaggio.js`: paesaggi dipinti e animati su canvas
-- `js/vignette.js`: vedute delle città senza foto
-- `js/clima-dati.js`, `js/mappa-dati.js`: dati generati da NASA POWER (2016–2025) e Natural Earth
+- `js/terra.js`: i quattro paesaggi 3D di apertura (Muraglia, Zhangjiajie, Drago di Giada, fiume Li)
+- `js/atlante.js`: la mappa in rilievo e il volo lungo la rotta
+- `js/abaco.js`: l'abaco 3D del budget
+- `js/lib/three.min.js`: three.js, solo le parti usate (licenza MIT)
+- `js/clima-dati.js`, `js/muraglia-dati.js`: dati generati da NASA POWER (2016–2025) e OpenStreetMap
+- `terre/`: quote (`-h`), colori dal satellite (`-c`) e immagini fisse di riserva (`-p`)
+- `foto/`: fotografie, grandi e piccole (`-s`). Didascalie, autori e link sono in `FOTO`, dentro `js/dati.js`
 - `font/`: caratteri ridotti ai soli glifi usati. Un carattere cinese nuovo, non presente nei file, appare con il font di sistema
+
+Se il dispositivo non ha una scheda grafica adatta la pagina usa le immagini fisse. Per provarla così: `?gl=0`; per forzare il 3D: `?gl=1`.
+
+## Fonti e licenze
+
+- Fotografie: [Pexels](https://www.pexels.com/license/) e [Unsplash](https://unsplash.com/license), autori elencati in fondo alla pagina
+- Quote: Copernicus DEM GLO-30 (© DLR e Airbus, distribuito da ESA) e [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)
+- Colori del terreno: [Sentinel-2 cloudless 2024](https://s2maps.eu) di EOX IT Services GmbH, contiene dati Copernicus Sentinel 2024 modificati, **CC BY-NC-SA 4.0: solo uso non commerciale**
+- Muraglia: © [contributori OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL
+- I pilastri di Zhangjiajie sono modellati, non rilevati; nella mappa il rilievo è accentuato
 
 ## Da ricontrollare prima di prenotare
 

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cina 2027, Matteo e Linda</title>
 <meta name="description" content="Quattro viaggi in Cina di due settimane con volo diretto da Milano Malpensa, tra metà maggio e metà giugno 2027.">
-<meta name="theme-color" content="#E9B872">
+<meta name="theme-color" content="#0D1518">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cina 2027, Matteo e Linda">
 <meta property="og:description" content="Quattro viaggi di due settimane con volo diretto da Malpensa.">
-<meta property="og:image" content="https://matteopr0.github.io/cina-2027/foto/zhangjiajie.webp">
+<meta property="og:image" content="https://matteopr0.github.io/cina-2027/foto/anteprima.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%23C8402B'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='serif' font-size='42' fill='%23FBF1DA'%3E%E6%97%85%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="font/kaisei-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/pennello.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,21 +28,20 @@
 
 <main>
 <section class="apertura" id="inizio">
-  <canvas id="paesaggio" role="img" aria-label="Paesaggio cinese dipinto che cambia con la rotta scelta"></canvas>
+  <div class="quadro" id="quadro"><canvas id="paesaggio" role="img" aria-label=""></canvas></div>
   <div class="titolo">
     <h1>Due settimane verso Est</h1>
     <p>Matteo e Linda, primavera 2027. Quattro viaggi completi in Cina, tutti con volo diretto da Malpensa.</p>
     <a class="btn" href="#percorsi">Scegli il percorso</a>
   </div>
   <div class="colonna" aria-hidden="true"><span>万</span><span>里</span><span>同</span><span>行</span><i class="sig">旅</i></div>
-  <p class="glossa">万里同行, <em>insieme per diecimila li</em></p>
+  <div class="vedute" id="vedute" role="group" aria-label="Paesaggio della rotta"></div>
 </section>
 
-<section class="muro" id="percorsi">
-  <div class="tegole" aria-hidden="true"></div>
+<section class="scuro" id="percorsi">
   <div class="dentro">
-    <div class="testa"><span class="pen" aria-hidden="true">四条路</span><div><h2>Quattro strade, scegline una</h2><p>Srotola un dipinto: il paesaggio, la mappa, i giorni e i conti cambiano insieme.</p></div></div>
-    <div class="rotoli" id="rotoli" role="radiogroup" aria-label="Percorso"></div>
+    <div class="testa"><span class="pen" aria-hidden="true">四条路</span><div><h2>Quattro strade, scegline una</h2><p>Paesaggio, mappa, giorni e conti cambiano insieme alla rotta.</p></div></div>
+    <div class="pannelli" id="rotoli" role="radiogroup" aria-label="Percorso"></div>
     <div class="quando"><h3 id="q-t">Quando partite?</h3><div class="finestre" id="finestre" role="radiogroup" aria-labelledby="q-t"></div><p id="fin-nota"></p></div>
   </div>
 </section>
@@ -57,22 +56,21 @@
 </section>
 
 <section class="mare" id="mappa">
-  <div class="dentro">
-    <div class="testa"><span class="pen" aria-hidden="true">行路图</span><div><h2 id="m-tit"></h2><p id="m-sub"></p></div></div>
-    <div class="atlante">
-      <div class="tavola"><svg id="carta-svg" viewBox="0 0 1000 760" role="group" aria-label="Mappa delle tappe"></svg><button type="button" class="btn-lieve" id="ripeti">Ripercorri</button></div>
-      <aside id="scheda" aria-live="polite"></aside>
-    </div>
-    <ol class="tratte" id="tratte"></ol>
+  <div class="atlante" id="atlante">
+    <canvas id="rilievo" role="img" aria-label="Rilievo 3D della Cina con le tappe del viaggio"></canvas>
+    <div class="m-testa"><h2 id="m-tit"></h2><p id="m-sub"></p></div>
+    <div class="comandi"><button type="button" class="btn" id="ripeti">Sorvola la rotta</button><button type="button" class="btn-lieve" id="tutta">Vista dall’alto</button></div>
+    <aside id="scheda" aria-live="polite"></aside>
   </div>
+  <div class="dentro"><ol class="tratte" id="tratte"></ol></div>
 </section>
 
 <section class="carta" id="diario">
-  <div class="dentro">
+  <div class="dentro stretto">
     <div class="testa"><span class="pen" aria-hidden="true">日记</span><div><h2 id="d-tit"></h2><p id="d-sub"></p></div></div>
     <div class="quota"><div class="quota-t"><h3>A che quota si dorme</h3><p id="quota-n"></p></div><div id="quota-svg"></div></div>
-    <div id="capitoli"></div>
   </div>
+  <div id="capitoli"></div>
 </section>
 
 <section class="seta" id="date">
@@ -99,7 +97,7 @@
   <div class="dentro">
     <div class="testa"><span class="pen" aria-hidden="true">算盘</span><div><h2>Quanto costa, sull’abaco</h2><p>Stima a testa, dividendo la camera doppia. Cambia stile o aggiungi un extra e guarda muoversi le perle.</p></div></div>
     <div class="conti">
-      <div class="abaco"><div id="abaco"></div><p class="tot"><strong id="tot"></strong> <span id="tot2"></span></p></div>
+      <div class="abaco"><canvas id="abaco" role="img" aria-label="Abaco cinese che segna il totale"></canvas><p class="tot"><strong id="tot"></strong> <span id="tot2"></span></p></div>
       <div>
         <div class="stili" id="stili" role="radiogroup" aria-label="Stile di viaggio"></div>
         <div class="voci" id="voci"></div>
@@ -120,22 +118,26 @@
 </main>
 
 <footer>
-  <div class="tegole" aria-hidden="true"></div>
+  <img src="foto/muro.webp" alt="" loading="lazy" width="1920" height="1169">
   <div class="dentro">
     <p class="verso" lang="zh" aria-hidden="true">千里之行，始于足下</p>
     <p class="verso-it">Un viaggio di mille li comincia con un passo. <span>Laozi</span></p>
     <button type="button" class="btn" id="condividi">Copia il link di questo viaggio</button>
-    <p class="piccolo">Verifiche del 25 dicembre 2026. Festività: notifica del Consiglio di Stato cinese per il 2027. Voli: FlightMapper, estate 2026. Treni: Ctrip, orario di dicembre 2026. Clima: NASA POWER. Mappa: Natural Earth. Caratteri: Kaisei Tokumin, Alegreya Sans, Ma Shan Zheng, Noto Serif SC (licenza OFL).</p>
+    <p class="piccolo">Verifiche del 25 dicembre 2026. Festività: notifica del Consiglio di Stato cinese per il 2027. Voli: FlightMapper, estate 2026. Treni: Ctrip, orario di dicembre 2026. Clima: NASA POWER.</p>
+    <p class="piccolo">Paesaggi 3D costruiti sul terreno vero: quote Copernicus DEM GLO-30 (© DLR e Airbus, distribuito da ESA) e Terrain Tiles; colori <a href="https://s2maps.eu">Sentinel-2 cloudless 2024</a> di EOX IT Services (contiene dati Copernicus Sentinel 2024 modificati, CC BY-NC-SA 4.0); tracciato della Muraglia © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a>. I pilastri di Zhangjiajie sono modellati, perché i dati satellitari non li distinguono uno per uno. Motore: three.js. Caratteri: Kaisei Tokumin, Alegreya Sans, Ma Shan Zheng, Noto Serif SC (licenza OFL).</p>
+    <details class="crediti"><summary>Autori delle fotografie</summary><p id="crediti"></p></details>
   </div>
 </footer>
 
-<dialog id="lb" aria-label="Fotografia"><button type="button" id="lb-x" aria-label="Chiudi">×</button><figure><img id="lb-i" alt=""><figcaption id="lb-c"></figcaption></figure></dialog>
+<dialog id="lb" aria-label="Fotografia"><button type="button" id="lb-x" aria-label="Chiudi">×</button><button type="button" id="lb-p" aria-label="Foto precedente">‹</button><button type="button" id="lb-n" aria-label="Foto successiva">›</button><figure><img id="lb-i" alt=""><figcaption id="lb-c"></figcaption></figure></dialog>
 
 <script src="js/clima-dati.js"></script>
-<script src="js/mappa-dati.js"></script>
 <script src="js/dati.js"></script>
-<script src="js/paesaggio.js"></script>
-<script src="js/vignette.js"></script>
+<script src="js/lib/three.min.js"></script>
+<script src="js/muraglia-dati.js"></script>
+<script src="js/terra.js"></script>
+<script src="js/atlante.js"></script>
+<script src="js/abaco.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

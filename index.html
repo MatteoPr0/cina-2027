@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cina 2027 — Matteo &amp; Linda · Quattordici giorni verso Est</title>
+<meta name="description" content="Quattro itinerari di due settimane in Cina da Milano Malpensa tra fine maggio e inizio giugno 2027, sfruttando il 2 giugno e prima del Dragon Boat Festival.">
+<meta name="theme-color" content="#F3EFE7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cina 2027 — Matteo &amp; Linda · Quattordici giorni verso Est">
+<meta property="og:description" content="Quattro itinerari di due settimane in Cina da Milano Malpensa (22 mag – 6 giu 2027), con voli diretti, treni Gaotie, calendario del 2 giugno e simulatore budget EUR/RMB.">
+<meta property="og:image" content="https://matteopr0.github.io/cina-2027/foto/muraglia.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3EFE7'/%3E%3Crect x='8' y='8' width='48' height='48' fill='none' stroke='%23B5382A' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23B5382A'%3E%E6%97%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<style>
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #2B5B52; }
+@property --accent-soft { syntax: '<color>'; inherits: true; initial-value: #DCE7E4; }
+
+:root {
+  color-scheme: light;
+  --paper: #F3EFE7;
+  --paper-hi: #FAF8F3;
+  --stone: #E9E3D7;
+  --ink: #171A17;
+  --ink-2: #4A4E49;
+  --ink-3: #6D716B;
+  --rule: rgba(23, 26, 23, 0.14);
+  --rule-strong: rgba(23, 26, 23, 0.28);
+  --seal: #B5382A;
+  --obsidian: #131614;
+  --obsidian-2: #1C201D;
+  --bone: #F2EEE6;
+  --accent: #2B5B52;
+  --accent-soft: #DCE7E4;
+  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', 'Baskerville', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'SF Mono', 'Menlo', ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 0.72, 0.2, 1);
+  --pad: clamp(18px, 4.4vw, 60px);
+  --maxw: 1360px;
+  transition: --accent 0.65s var(--ease), --accent-soft 0.65s var(--ease);
+  scroll-behavior: smooth;
+  scroll-padding-top: 66px;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { background: var(--paper); color: var(--ink); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.62;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Sottile grana carta Xuan */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(23,26,23,0.9) 0.55px, transparent 0.55px);
+  background-size: 4px 4px;
+}
+
+h1, h2, h3, h4, p, figure, dl, dd, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+button, select { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { display: block; max-width: 100%; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 200; background: var(--ink); color: var(--paper-hi); padding: 8px 14px; font-family: var(--mono); font-size: 12px; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--pad); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ==================== Reading progress hairline ==================== */
+.progress-rail {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120; pointer-events: none;
+}
+.progress-rail i {
+  display: block; height: 100%; width: 100%; background: var(--accent);
+  transform-origin: left center; transform: scaleX(0);
+}
+
+/* ==================== Top Architectural Rail ==================== */
+.topbar {
+  position: sticky; top: 0; z-index: 80;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar-in {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad);
+  height: 54px; display: flex; align-items: center; gap: 18px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; flex: none;
+}
+.seal-mini {
+  width: 22px; height: 22px; border: 1.5px solid var(--seal); color: var(--seal);
+  display: grid; place-items: center; font-family: var(--serif); font-size: 12px;
+  line-height: 1; font-weight: 700; letter-spacing: 0;
+}
+.brand-txt {
+  font-family: var(--serif); font-size: 16px; letter-spacing: -0.01em;
+}
+.brand-txt small {
+  font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+  margin-left: 8px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 22px; margin-left: auto;
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  text-decoration: none; font-family: var(--mono); font-size: 11.5px;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);
+  white-space: nowrap; padding: 17px 0 15px; border-bottom: 2px solid transparent;
+  transition: color 0.18s var(--ease), border-color 0.2s var(--ease);
+}
+.nav-links a:hover, .nav-links a.is-now { color: var(--ink); border-bottom-color: var(--accent); }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.curr-toggle {
+  display: inline-flex; border: 1px solid var(--rule-strong); background: var(--paper-hi);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em;
+}
+.curr-toggle button {
+  padding: 5px 9px; color: var(--ink-2); min-height: 30px;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+.curr-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper-hi); }
+.btn-share {
+  padding: 6px 11px; border: 1px solid var(--rule-strong); background: transparent;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  min-height: 30px; transition: background-color 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.btn-share:hover, .btn-share.is-copied { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ==================== Section 01: Architectural Hero ==================== */
+.hero {
+  border-bottom: 1px solid var(--rule);
+  padding-top: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(28px, 4vw, 48px);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: stretch;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding-right: clamp(0px, 1vw, 18px);
+}
+.hero-kicker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--ink-2);
+  padding-bottom: 18px; border-bottom: 1px solid var(--rule);
+}
+.hero-kicker .visa-tag {
+  color: var(--accent); font-weight: 600;
+}
+.hero-title-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px;
+  align-items: start; margin-top: clamp(22px, 3vw, 40px);
+}
+h1 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(42px, 6vw, 84px); line-height: 0.96;
+  letter-spacing: -0.03em; text-wrap: balance; color: var(--ink);
+}
+h1 em { font-style: italic; color: var(--accent); transition: color 0.6s var(--ease); }
+.vertical-chop {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding-top: 6px; user-select: none; flex: none;
+}
+.vertical-chop .cjk {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-family: var(--serif); font-size: 13px; line-height: 1; color: var(--ink-3);
+}
+.vertical-chop .seal-stamp {
+  width: 34px; height: 34px; flex: none; border: 1.5px solid var(--seal); color: var(--seal);
+  display: grid; place-items: center; font-family: var(--serif); font-size: 12.5px;
+  line-height: 1.05; text-align: center; padding: 2px;
+  background: color-mix(in srgb, var(--seal) 5%, transparent);
+}
+.hero-lead {
+  margin-top: 22px; max-width: 54ch; font-size: clamp(16.5px, 1.35vw, 18.5px);
+  line-height: 1.62; color: var(--ink-2); text-wrap: pretty;
+}
+.hero-facts {
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.hero-facts dt {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px;
+}
+.hero-facts dd {
+  font-family: var(--serif); font-size: clamp(18px, 1.8vw, 23px); line-height: 1.2;
+  color: var(--ink);
+}
+.hero-facts dd small {
+  display: block; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+  margin-top: 2px;
+}
+
+/* Right Archival Plate */
+.hero-plate-wrap {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.hero-plate {
+  position: relative; flex: 1; min-height: 350px; overflow: hidden;
+  border: 1px solid var(--rule-strong); background: var(--obsidian);
+  cursor: zoom-in;
+}
+.hero-plate img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: opacity 0.45s var(--ease), transform 1.2s var(--ease);
+  animation: slowDrift 22s ease-in-out infinite alternate;
+}
+@keyframes slowDrift {
+  from { transform: scale(1) translate3d(0,0,0); }
+  to { transform: scale(1.055) translate3d(-1%, -0.6%, 0); }
+}
+.hero-plate::after {
+  content: ''; position: absolute; inset: 48% 0 0 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(16,18,16,0.72));
+}
+.hero-plate-meta {
+  position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+  color: var(--bone);
+}
+.hero-plate-meta strong {
+  display: block; font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.15;
+}
+.hero-plate-meta span {
+  display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+  opacity: 0.82; text-transform: uppercase; margin-top: 3px;
+}
+.plate-zoom {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 5px 9px; border: 1px solid rgba(242,238,230,0.4); background: rgba(16,18,16,0.45);
+  backdrop-filter: blur(6px); white-space: nowrap;
+}
+.plate-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+}
+.plate-foot b { color: var(--accent); font-weight: 600; }
+
+/* 4 Railway Ticket Selectors */
+.tickets-head {
+  margin-top: clamp(28px, 4vw, 44px);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+  padding-bottom: 12px;
+}
+.tickets-head span {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.tickets {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-strong); border-left: 1px solid var(--rule);
+}
+.ticket {
+  position: relative; padding: 18px 18px 16px;
+  border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule-strong);
+  background: var(--paper-hi);
+  display: flex; flex-direction: column; gap: 8px;
+  transition: background-color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+.ticket::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: transparent; transition: background-color 0.25s var(--ease);
+}
+.ticket:hover { background: #fff; }
+.ticket[aria-checked="true"] {
+  background: var(--ink); color: var(--bone); border-bottom-color: var(--ink);
+}
+.ticket[aria-checked="true"]::before { background: var(--r-col, var(--accent)); height: 4px; }
+.ticket-top {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0.72;
+}
+.ticket-cjk { font-family: var(--serif); font-size: 14px; letter-spacing: 0.05em; }
+.ticket h3 {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.15; letter-spacing: -0.015em;
+}
+.ticket-cities {
+  font-size: 13px; line-height: 1.45; opacity: 0.78;
+}
+.ticket-rail {
+  margin-top: auto; padding-top: 10px;
+  border-top: 1px dashed currentColor; border-top-color: color-mix(in srgb, currentColor 22%, transparent);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  font-family: var(--mono); font-size: 11.5px;
+}
+.ticket-rail strong { font-weight: 600; }
+.ticket[aria-checked="true"] .ticket-rail strong { color: #E4D4B5; }
+
+/* ==================== Shared Section Headers ==================== */
+.sec {
+  padding: clamp(52px, 7vw, 96px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sec-stone { background: var(--stone); }
+.sec-dark { background: var(--obsidian); color: var(--bone); border-bottom-color: rgba(242,238,230,0.12); }
+.sec-head {
+  display: grid; grid-template-columns: 122px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 32px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px);
+}
+.sec-num {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.09em; white-space: nowrap;
+  color: var(--accent); padding-bottom: 6px; border-bottom: 1px solid var(--accent);
+}
+.sec-dark .sec-num { color: #D7C6A5; border-bottom-color: rgba(215,198,165,0.45); }
+.sec-head h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 56px); line-height: 1.0; letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.sec-head p {
+  font-size: 16px; line-height: 1.62; color: var(--ink-2); max-width: 54ch; text-wrap: pretty;
+}
+.sec-dark .sec-head p { color: rgba(242,238,230,0.78); }
+
+/* ==================== Section 02: Cartographic Gaotie Atlas ==================== */
+.atlas-grid {
+  display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.85fr);
+  border: 1px solid var(--rule-strong); background: var(--paper-hi);
+}
+.atlas-stage {
+  position: relative; padding: 18px; border-right: 1px solid var(--rule);
+  background:
+    radial-gradient(circle at 72% 46%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 62%),
+    var(--paper-hi);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.atlas-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--ink-3); padding-bottom: 12px; border-bottom: 1px solid var(--rule);
+}
+.atlas-bar-right { display: flex; align-items: center; gap: 14px; }
+.atlas-legend { display: inline-flex; align-items: center; gap: 12px; }
+.atlas-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.atlas-legend i { display: inline-block; width: 16px; height: 2px; }
+.lg-rail { background: var(--accent); }
+.lg-air { border-top: 1.5px dashed var(--seal); height: 0 !important; }
+.btn-replay {
+  padding: 5px 10px; border: 1px solid var(--rule-strong); background: var(--paper);
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+.btn-replay:hover { background: var(--ink); color: var(--paper-hi); }
+
+.atlas-svg-box { position: relative; width: 100%; aspect-ratio: 16 / 11; margin: 10px 0; }
+.atlas-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.china-land {
+  fill: #EAE4D7; stroke: rgba(23,26,23,0.22); stroke-width: 1.1;
+}
+.china-river {
+  fill: none; stroke: rgba(43,91,82,0.22); stroke-width: 1.2; stroke-linecap: round;
+}
+.map-grid-line { stroke: rgba(23,26,23,0.06); stroke-width: 0.8; }
+.route-rail {
+  fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round;
+  transition: stroke 0.5s var(--ease);
+}
+.route-air {
+  fill: none; stroke: var(--seal); stroke-width: 1.6; stroke-dasharray: 5 5;
+  opacity: 0.78;
+}
+.city-node { cursor: pointer; }
+.city-node .ring {
+  fill: var(--paper-hi); stroke: var(--ink); stroke-width: 2;
+  transition: r 0.2s var(--ease), fill 0.2s var(--ease), stroke 0.2s var(--ease);
+}
+.city-node.is-active .ring, .city-node:hover .ring {
+  fill: var(--accent); stroke: var(--paper-hi); stroke-width: 2.5;
+}
+.city-node.is-muted { opacity: 0.34; }
+.city-node.is-muted .ring { stroke-width: 1.2; }
+.city-lbl {
+  font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--ink);
+  paint-order: stroke; stroke: var(--paper-hi); stroke-width: 4px; stroke-linejoin: round;
+}
+.city-node.is-active .city-lbl { fill: var(--accent); font-weight: 700; }
+.city-cjk {
+  font-family: var(--serif); font-size: 10.5px; fill: var(--ink-3);
+  paint-order: stroke; stroke: var(--paper-hi); stroke-width: 3px;
+}
+.train-pulse {
+  fill: var(--seal); stroke: #fff; stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(181,56,42,0.55));
+}
+
+/* City Dossier Panel beside Map */
+.dossier {
+  padding: 24px 24px 22px; display: flex; flex-direction: column; justify-content: space-between;
+  gap: 18px; background: var(--paper-hi);
+}
+.dossier-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+}
+.dossier-step {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+}
+.dossier h3 {
+  font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.05;
+}
+.dossier-hanzi {
+  font-family: var(--serif); font-size: 26px; color: var(--ink-3); line-height: 1;
+  border: 1px solid var(--rule); padding: 6px 9px; background: var(--paper);
+}
+.dossier-desc { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.dossier-kv {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
+}
+.dossier-kv div {
+  padding: 10px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.dossier-kv dt {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.dossier-kv dd { font-size: 14px; font-weight: 600; margin-top: 3px; color: var(--ink); }
+.dossier-dish {
+  padding: 13px 14px; background: var(--paper); border-left: 3px solid var(--accent);
+}
+.dossier-dish small {
+  display: block; font-family: var(--mono); font-size: 10.5px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+}
+.dossier-dish p { font-size: 14px; line-height: 1.5; color: var(--ink); }
+
+.dossier-stops {
+  display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px;
+}
+.stop-pill {
+  padding: 6px 10px; border: 1px solid var(--rule-strong); background: var(--paper);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); min-height: 34px;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.stop-pill:hover { border-color: var(--ink); color: var(--ink); }
+.stop-pill[aria-selected="true"] {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+
+/* Timetable Strip below Atlas */
+.timetable {
+  margin-top: 20px; border: 1px solid var(--rule); background: var(--paper-hi);
+}
+.timetable-head {
+  padding: 11px 16px; border-bottom: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3); background: var(--paper);
+}
+.tt-rows {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.tt-leg {
+  padding: 13px 16px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.tt-leg-top {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+}
+.tt-badge {
+  padding: 2px 6px; font-size: 10.5px; letter-spacing: 0.05em; font-weight: 600;
+  border: 1px solid currentColor;
+}
+.tt-badge.is-rail { color: var(--accent); }
+.tt-badge.is-air { color: var(--seal); }
+.tt-leg strong { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.tt-leg span { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+
+/* ==================== Section 03: Finestra d'Oro & Clima ==================== */
+.window-box {
+  border: 1px solid var(--rule-strong); background: var(--paper-hi); padding: clamp(18px, 3vw, 28px);
+}
+.win-top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+  margin-bottom: 18px;
+}
+.win-top h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; }
+.win-legend {
+  display: flex; flex-wrap: wrap; gap: 10px 18px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-2);
+}
+.win-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.win-legend i { width: 14px; height: 10px; display: inline-block; }
+.wl-crowd { background: repeating-linear-gradient(135deg, #B5382A 0 2px, transparent 2px 5px); border: 1px solid #B5382A; }
+.wl-gold { background: var(--accent); }
+.wl-ita { background: #C89B3C; }
+
+.cal-scroll { overflow-x: auto; padding-bottom: 6px; }
+.cal-track { min-width: 720px; }
+.cal-months {
+  display: grid; grid-template-columns: 31fr 15fr;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-2); margin-bottom: 8px;
+}
+.cal-months span { padding-left: 4px; border-left: 1px solid var(--rule-strong); }
+.cal-days {
+  display: grid; grid-template-columns: repeat(46, minmax(0, 1fr)); gap: 2px;
+}
+.cday {
+  position: relative; height: 54px; background: var(--paper); border: 1px solid var(--rule);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 5px 1px 4px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
+}
+.cday.is-we { background: #E7E1D5; }
+.cday.is-avoid {
+  background: repeating-linear-gradient(135deg, rgba(181,56,42,0.22) 0 3px, rgba(181,56,42,0.05) 3px 6px);
+  border-color: rgba(181,56,42,0.45); color: var(--seal); font-weight: 700;
+}
+.cday.is-trip {
+  background: color-mix(in srgb, var(--accent) 88%, #000); color: #fff;
+  border-color: var(--accent); font-weight: 700;
+}
+.cday.is-ita {
+  background: #C89B3C; color: #171A17; border-color: #9A721E; font-weight: 800;
+}
+.cday small { font-size: 9px; opacity: 0.78; text-transform: uppercase; }
+.cal-annotations {
+  margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+}
+.cal-note {
+  padding: 12px 14px; border: 1px solid var(--rule); background: var(--paper);
+  font-size: 13.5px; line-height: 1.5; color: var(--ink-2);
+}
+.cal-note strong { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
+.cal-note.is-gold { border-left: 3px solid var(--accent); }
+.cal-note.is-warn { border-left: 3px solid var(--seal); }
+
+/* Weather Radar Grid */
+.clima-grid {
+  margin-top: 24px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-strong); border-left: 1px solid var(--rule);
+}
+.clima-card {
+  padding: 18px 18px 16px; background: var(--paper-hi);
+  border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  transition: opacity 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.clima-card.is-dim { opacity: 0.48; }
+.clima-card.is-on { background: #fff; box-shadow: inset 0 3px 0 var(--accent); }
+.clima-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.clima-top h4 { font-family: var(--serif); font-weight: 400; font-size: 20px; }
+.clima-top span { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--accent); }
+.clima-bar {
+  margin: 12px 0 10px; height: 6px; background: var(--stone); position: relative;
+}
+.clima-bar i {
+  position: absolute; top: 0; bottom: 0; background: var(--accent);
+}
+.clima-meta {
+  display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+  margin-bottom: 8px;
+}
+.clima-card p { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+
+/* ==================== Section 04: Verdict + Dark Gallery + Day-by-Day ==================== */
+.verdict-grid {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px 44px; padding-bottom: 36px; border-bottom: 1px solid var(--rule);
+}
+.verdict-big {
+  font-family: var(--serif); font-size: clamp(23px, 2.3vw, 31px);
+  line-height: 1.38; color: var(--ink); text-wrap: pretty;
+}
+.verdict-side { display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+.tradeoff {
+  padding: 16px 18px; background: var(--paper-hi); border: 1px solid var(--rule);
+  border-left: 3px solid var(--seal);
+}
+.tradeoff span {
+  display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--seal); margin-bottom: 5px;
+}
+.tradeoff p { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.verdict-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.verdict-stats div { padding-top: 10px; border-top: 1px solid var(--rule-strong); }
+.verdict-stats dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
+.verdict-stats dd { font-family: var(--mono); font-size: 17px; font-weight: 600; margin-top: 3px; }
+
+/* Dark Gallery Strip (Atmospheric contrast moment) */
+.gallery-band {
+  margin-top: 36px; margin-bottom: 42px;
+  background: var(--obsidian); color: var(--bone);
+  padding: clamp(22px, 3vw, 34px);
+}
+.gallery-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  margin-bottom: 18px;
+}
+.gallery-top span {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(242,238,230,0.68);
+}
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+}
+.g-plate {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  border: 1px solid rgba(242,238,230,0.14); background: #0c0e0d; cursor: zoom-in;
+}
+.g-plate img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.g-plate:hover img { transform: scale(1.06); }
+.g-plate figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 28px 12px 10px;
+  background: linear-gradient(transparent, rgba(12,14,13,0.88));
+  font-size: 13px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+.g-plate figcaption small { font-family: var(--mono); font-size: 10.5px; opacity: 0.72; }
+
+/* Chapters & Day-by-Day Editorial Notebook */
+.chapters { display: flex; flex-direction: column; gap: 28px; }
+.chapter {
+  border: 1px solid var(--rule-strong); background: var(--paper-hi);
+}
+.chap-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px;
+  align-items: center; padding: 20px 24px;
+  border-bottom: 1px solid var(--rule); background: var(--paper);
+}
+.chap-kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+}
+.chap-head h3 {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.5vw, 32px); line-height: 1.08;
+}
+.chap-head h3 span { color: var(--ink-3); font-size: 0.75em; margin-left: 10px; }
+.chap-tips {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--ink-2);
+  margin-top: 6px;
+}
+.chap-tips strong { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); }
+.chap-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); }
+.day-card {
+  padding: 20px 22px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.day-top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+}
+.day-num {
+  font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--accent);
+}
+.day-date {
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); text-transform: uppercase;
+}
+.day-card h4 { font-size: 16.5px; font-weight: 600; line-height: 1.3; margin-top: 4px; }
+.day-card p { font-size: 14.5px; line-height: 1.56; color: var(--ink-2); }
+.day-tag {
+  margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 11.5px;
+  color: var(--accent);
+}
+
+/* ==================== Section 05: Dual Currency Budget & Compare ==================== */
+.budget-grid {
+  display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 28px 40px; align-items: start;
+}
+.budget-panel {
+  padding: clamp(22px, 3vw, 32px); border: 1px solid var(--rule-strong); background: var(--paper-hi);
+}
+.tot-label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.tot-main {
+  font-family: var(--serif); font-size: clamp(48px, 6.4vw, 84px);
+  line-height: 0.95; letter-spacing: -0.03em; margin-top: 6px; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.tot-sub {
+  margin-top: 10px; font-family: var(--mono); font-size: 13px; color: var(--ink-2);
+}
+.tot-sub strong { color: var(--accent); }
+.style-group {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin-top: 22px;
+}
+.style-btn {
+  padding: 10px 10px; border: 1px solid var(--rule-strong); background: var(--paper);
+  font-size: 13px; text-align: center; min-height: 44px; line-height: 1.25;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.style-btn:hover { border-color: var(--ink); }
+.style-btn[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper-hi); font-weight: 600; }
+
+.extras-list { margin-top: 20px; border-top: 1px solid var(--rule); }
+.extras-list label {
+  display: flex; align-items: center; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid var(--rule); cursor: pointer; min-height: 46px; font-size: 14.5px;
+}
+.extras-list label span:last-child {
+  margin-left: auto; font-family: var(--mono); font-size: 13px; font-weight: 600;
+  color: var(--accent); white-space: nowrap;
+}
+input[type="checkbox"] {
+  appearance: none; width: 19px; height: 19px; flex: none;
+  border: 1.5px solid var(--ink); background: var(--paper-hi); display: grid; place-items: center; cursor: pointer;
+}
+input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+input[type="checkbox"]:checked::after {
+  content: ''; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.bars-box { display: flex; flex-direction: column; gap: 16px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+.bar-row span { font-size: 14.5px; color: var(--ink-2); }
+.bar-row b { font-family: var(--mono); font-size: 14px; font-weight: 600; }
+.bar-track { grid-column: 1 / -1; height: 8px; background: var(--stone); }
+.bar-fill { height: 100%; background: var(--accent); transition: width 0.5s var(--ease); }
+
+.all-compare { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.all-compare h4 {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px;
+}
+.cmp-btn {
+  width: 100%; display: grid; grid-template-columns: 195px minmax(0, 1fr) 88px;
+  gap: 10px; align-items: center; padding: 9px 10px; min-height: 44px;
+  border-bottom: 1px solid var(--rule); transition: background-color 0.16s var(--ease);
+}
+.cmp-btn:hover { background: var(--paper-hi); }
+.cmp-btn[aria-pressed="true"] { background: var(--paper-hi); font-weight: 700; }
+.cmp-btn i { display: block; height: 12px; background: var(--c-bar, var(--accent)); opacity: 0.38; transition: width 0.45s var(--ease), opacity 0.2s var(--ease); }
+.cmp-btn[aria-pressed="true"] i { opacity: 1; }
+.cmp-btn b { font-family: var(--mono); font-size: 13.5px; text-align: right; }
+
+/* Side-by-side 2 route comparator */
+.versus {
+  margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--rule-strong);
+}
+.versus h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin-bottom: 18px; }
+.versus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.v-col {
+  border: 1px solid var(--rule-strong); border-top: 4px solid var(--vc, var(--accent));
+  background: var(--paper-hi); padding: 20px;
+}
+.v-select {
+  width: 100%; padding: 10px 32px 10px 12px; border: 1px solid var(--rule-strong);
+  background: var(--paper); font-family: var(--serif); font-size: 20px; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 20px, calc(100% - 10px) 20px;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+.v-dl {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px;
+  margin-top: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+}
+.v-dl dt { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
+.v-dl dd { font-family: var(--mono); font-size: 15px; font-weight: 600; margin-top: 2px; }
+.v-col p { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin-top: 12px; }
+
+/* ==================== Section 06: Cina Senza Stress Kit & Checklist ==================== */
+.kit-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-strong); border-left: 1px solid var(--rule);
+  margin-bottom: 40px;
+}
+.kit-card {
+  padding: 22px 22px 20px; background: var(--paper-hi);
+  border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.kit-idx {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--accent);
+}
+.kit-card h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; }
+.kit-card p { font-size: 14.5px; line-height: 1.58; color: var(--ink-2); }
+.kit-pill {
+  margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 11.5px;
+  color: var(--ink); border-top: 1px dashed var(--rule-strong);
+}
+
+.check-wrap { border: 1px solid var(--rule-strong); background: var(--paper-hi); padding: clamp(20px, 3vw, 28px); }
+.check-top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+  margin-bottom: 14px;
+}
+.check-top h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; }
+.check-stat { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+.check-bar { height: 5px; background: var(--stone); margin-bottom: 18px; }
+.check-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.38s var(--ease); }
+.check-list li { border-top: 1px solid var(--rule); }
+.check-list li:last-child { border-bottom: 1px solid var(--rule); }
+.check-list label {
+  display: grid; grid-template-columns: 22px 150px minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 6px 18px; padding: 15px 6px; align-items: start; cursor: pointer;
+}
+.check-list label:hover { background: var(--paper); }
+.check-when { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); }
+.check-what { font-weight: 600; font-size: 15.5px; }
+.check-note { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.check-list input:checked ~ * { opacity: 0.45; }
+.check-list input:checked ~ .check-what { text-decoration: line-through; }
+
+/* ==================== Footer ==================== */
+footer {
+  padding: 40px 0 56px; background: var(--obsidian); color: var(--bone);
+  font-size: 14px;
+}
+.foot-in {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+}
+.foot-in p { color: rgba(242,238,230,0.72); max-width: 68ch; line-height: 1.6; }
+.foot-top {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 8px 14px; border: 1px solid rgba(242,238,230,0.3); text-decoration: none;
+}
+.foot-top:hover { background: var(--bone); color: var(--obsidian); }
+
+/* ==================== Lightbox ==================== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(13, 15, 14, 0.95); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center; padding: 28px 60px; color: var(--bone);
+}
+.lightbox[hidden] { display: none; }
+.lb-fig { max-width: 1120px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.lb-fig img { max-height: 78vh; max-width: 100%; object-fit: contain; border: 1px solid rgba(242,238,230,0.18); }
+.lb-fig figcaption {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px;
+  font-family: var(--serif); font-size: 17px; text-align: center;
+}
+.lb-fig small { font-family: var(--mono); font-size: 12px; opacity: 0.68; }
+.lb-btn {
+  position: absolute; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid rgba(242,238,230,0.28); color: var(--bone); font-size: 24px;
+  background: rgba(20,22,20,0.6); transition: background-color 0.16s var(--ease);
+}
+.lb-btn:hover { background: rgba(242,238,230,0.18); }
+.lb-close { top: 20px; right: 20px; }
+.lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+/* ==================== Responsive ==================== */
+@media (max-width: 1080px) {
+  .hero-grid, .atlas-grid, .verdict-grid, .budget-grid { grid-template-columns: minmax(0, 1fr); }
+  .atlas-stage { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sec-head { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sec-num { width: fit-content; }
+  .clima-grid, .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .brand-txt small { display: none; }
+  .nav-links { display: none; }
+  .tickets, .clima-grid, .kit-grid, .gallery-grid, .versus-grid, .cal-annotations { grid-template-columns: minmax(0, 1fr); }
+  .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-kicker .sep { display: none; }
+  .hero-plate { flex: none; min-height: 0; aspect-ratio: 16 / 10.6; }
+  .vertical-chop { display: none; }
+  .cmp-btn { grid-template-columns: minmax(0, 1fr) auto; }
+  .cmp-btn i { grid-column: 1 / -1; grid-row: 2; height: 8px; }
+  .check-list label { grid-template-columns: 22px minmax(0, 1fr); }
+  .check-list label > *:nth-child(n+3) { grid-column: 2; }
+  .chap-head { grid-template-columns: minmax(0, 1fr); }
+  .lightbox { padding: 20px 14px; }
+  .lb-prev, .lb-next { top: auto; bottom: 18px; transform: none; }
+  .lb-prev { left: calc(50% - 54px); } .lb-next { right: calc(50% - 54px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, :root { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="progress-rail" aria-hidden="true"><i id="prog-fill"></i></div>
+<a class="skip" href="#atlante">Vai all'atlante</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#inizio">
+      <span class="seal-mini" aria-hidden="true">旅</span>
+      <span class="brand-txt">Cina 2027 <small>Matteo &amp; Linda · MXP</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Sezioni">
+      <a href="#inizio" class="is-now">01 Rotte</a>
+      <a href="#atlante">02 Atlante</a>
+      <a href="#finestra">03 Finestra</a>
+      <a href="#diario">04 Diario</a>
+      <a href="#budget">05 Budget</a>
+      <a href="#kit">06 Kit Cina</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="curr-toggle" role="group" aria-label="Valuta">
+        <button type="button" id="curr-eur" aria-pressed="true">EUR €</button>
+        <button type="button" id="curr-cny" aria-pressed="false">RMB ¥</button>
+      </div>
+      <button type="button" class="btn-share" id="btn-share">Condividi</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== 01: HERO ARCHITETTONICO ==================== -->
+  <section class="hero" id="inizio">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div>
+            <div class="hero-kicker">
+              <span>Milano Malpensa (MXP)</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>22 Mag – 6 Giu 2027</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="visa-tag">Zero visto · Esenzione 30 gg</span>
+            </div>
+            <div class="hero-title-row">
+              <h1>Quattordici giorni<br><em>verso Est</em></h1>
+              <div class="vertical-chop" aria-hidden="true">
+                <span class="seal-stamp">遠<br>行</span>
+                <span class="cjk"><span>二</span><span>零</span><span>二</span><span>七</span></span>
+              </div>
+            </div>
+            <p class="hero-lead">
+              Quattro modi radicalmente diversi di attraversare la Cina in due settimane con Linda,
+              partendo con voli diretti da Malpensa e viaggiando sui treni <em>Gaotie</em> a 350 km/h —
+              incastrati nella finestra migliore dell'anno, sfruttando il 2 giugno e rientrando prima del Dragon Boat Festival.
+            </p>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>Finestra d'oro</dt>
+              <dd class="num">22 mag – 6 giu<small>16 giorni · 9 di ferie</small></dd>
+            </div>
+            <div>
+              <dt>Voli diretti MXP</dt>
+              <dd>Open-jaw<small>PEK · PVG · TFU · HKG</small></dd>
+            </div>
+            <div>
+              <dt>Ingresso Italia</dt>
+              <dd>Visa-free<small>Confermato fino al 2028</small></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-plate-wrap">
+          <figure class="hero-plate" id="hero-plate" tabindex="0" role="button" aria-label="Apri tavola fotografica a schermo intero">
+            <img id="hero-img" src="" alt="">
+            <div class="hero-plate-meta">
+              <div>
+                <strong id="hero-plate-title"></strong>
+                <span id="hero-plate-sub"></span>
+              </div>
+              <span class="plate-zoom">Ingrandisci ↗</span>
+            </div>
+          </figure>
+          <div class="plate-foot">
+            <span id="hero-plate-coord"></span>
+            <span>Rotta attiva: <b id="hero-active-label"></b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tickets-head">
+        <span>Seleziona un itinerario · 4 proposte da Malpensa</span>
+        <span>Clicca o usa le frecce ← →</span>
+      </div>
+      <div class="tickets" id="tickets" role="radiogroup" aria-label="Scegli l'itinerario in Cina"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 02: ATLANTE FERROVIARIO GAOTIE ==================== -->
+  <section class="sec" id="atlante">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02 · ATLANTE</span>
+        <h2>La spina ferroviaria</h2>
+        <p>In Cina l'alta velocità sostituisce quasi tutti i voli interni: si sale in centro città con il solo passaporto e si scende 1.200 km più a sud quattro ore dopo. Clicca una tappa sulla mappa per aprire la scheda.</p>
+      </div>
+
+      <div class="atlas-grid">
+        <div class="atlas-stage">
+          <div class="atlas-bar">
+            <span id="atlas-route-code">ROTTA 01 · GAOTIE 350 KM/H</span>
+            <div class="atlas-bar-right">
+              <div class="atlas-legend">
+                <span><i class="lg-rail"></i>Treno veloce</span>
+                <span><i class="lg-air"></i>Volo</span>
+              </div>
+              <button type="button" class="btn-replay" id="btn-replay">Ripercorri ↻</button>
+            </div>
+          </div>
+          <div class="atlas-svg-box">
+            <svg class="atlas-svg" id="atlas-svg" viewBox="0 0 820 560" role="img" aria-label="Mappa interattiva della Cina con tappe e treni alta velocità"></svg>
+          </div>
+          <div class="dossier-stops" id="stop-pills" role="tablist" aria-label="Tappe della rotta attiva"></div>
+        </div>
+
+        <aside class="dossier" aria-live="polite">
+          <div>
+            <div class="dossier-head">
+              <div>
+                <div class="dossier-step" id="dos-step"></div>
+                <h3 id="dos-name"></h3>
+              </div>
+              <div class="dossier-hanzi" id="dos-hanzi"></div>
+            </div>
+            <p class="dossier-desc" id="dos-desc" style="margin-top:14px;"></p>
+          </div>
+
+          <dl class="dossier-kv" id="dos-kv"></dl>
+
+          <div class="dossier-dish">
+            <small>A tavola con Linda</small>
+            <p id="dos-dish"></p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="timetable">
+        <div class="timetable-head">
+          <span>Quadro orario &amp; collegamenti reali</span>
+          <span id="tt-summary"></span>
+        </div>
+        <div class="tt-rows" id="tt-rows"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03: LA FINESTRA D'ORO & CLIMA ==================== -->
+  <section class="sec sec-stone" id="finestra">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03 · FINESTRA</span>
+        <h2>Perché fine maggio è il momento esatto</h2>
+        <p>Tra il caos nazionale del 1° maggio e il ponte del Dragon Boat Festival (9 giugno 2027) si apre un corridoio quasi vuoto. E in Italia il 2 giugno cade di mercoledì: un giorno di ferie regalato.</p>
+      </div>
+
+      <div class="window-box">
+        <div class="win-top">
+          <h3>Calendario strategico · Maggio – Giugno 2027</h3>
+          <div class="win-legend">
+            <span><i class="wl-crowd"></i>Feste cinesi (folla estrema)</span>
+            <span><i class="wl-gold"></i>Viaggio consigliato (16 gg · 9 ferie)</span>
+            <span><i class="wl-ita"></i>2 giugno (Festa Repubblica)</span>
+          </div>
+        </div>
+        <div class="cal-scroll">
+          <div class="cal-track">
+            <div class="cal-months">
+              <span>Maggio 2027</span>
+              <span>Giugno 2027</span>
+            </div>
+            <div class="cal-days" id="cal-days"></div>
+          </div>
+        </div>
+        <div class="cal-annotations">
+          <div class="cal-note is-warn">
+            <strong>1–5 Maggio · Festa del Lavoro</strong>
+            Cinque giorni di esodo interno cinese: treni esauriti e Muraglia impraticabile. Da lasciarsi alle spalle.
+          </div>
+          <div class="cal-note is-gold">
+            <strong>22 Maggio – 6 Giugno · Finestra d'Oro</strong>
+            Si parte sabato da MXP, si sfrutta mercoledì 2 giugno e si rientra domenica 6: 16 giorni interi con soli 9 giorni di ferie.
+          </div>
+          <div class="cal-note is-warn">
+            <strong>9 Giugno · Dragon Boat (Duanwu Jie)</strong>
+            Festa nazionale cinese confermata per mercoledì 9 giugno 2027. Tornando il 6 si evitano rincari e code in stazione.
+          </div>
+        </div>
+      </div>
+
+      <div class="clima-grid" id="clima-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 04: DIARIO & TAVOLE FOTOGRAFICHE ==================== -->
+  <section class="sec" id="diario">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04 · DIARIO</span>
+        <h2 id="d-title"></h2>
+        <p id="d-sub"></p>
+      </div>
+
+      <div class="verdict-grid">
+        <p class="verdict-big" id="d-why"></p>
+        <div class="verdict-side">
+          <div class="tradeoff">
+            <span>Da mettere in conto</span>
+            <p id="d-con"></p>
+          </div>
+          <dl class="verdict-stats" id="d-stats"></dl>
+        </div>
+      </div>
+
+      <div class="gallery-band">
+        <div class="gallery-top">
+          <span>Tavole fotografiche dell'itinerario · clicca per il lightbox</span>
+          <span id="gal-count"></span>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+
+      <div class="chapters" id="chapters"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 05: SIMULATORE BUDGET BIVALUTA & CONFRONTO ==================== -->
+  <section class="sec sec-stone" id="budget">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05 · BUDGET</span>
+        <h2>Conti chiari in Euro e Yuan</h2>
+        <p>Stime realistiche a testa dividendo in due la camera doppia. In Cina hotel boutique, treni veloci e cibo straordinario costano molto meno rispetto al Giappone o all'Europa.</p>
+      </div>
+
+      <div class="budget-grid">
+        <div class="budget-panel">
+          <div class="tot-label">Stima a persona · <span id="b-route-name"></span></div>
+          <div class="tot-main" id="b-total"></div>
+          <div class="tot-sub" id="b-sub"></div>
+
+          <div class="style-group" id="style-group" role="radiogroup" aria-label="Stile di viaggio">
+            <button type="button" class="style-btn" role="radio" data-s="0">Essenziale<br>curato</button>
+            <button type="button" class="style-btn" role="radio" data-s="1">Boutique<br>&amp; design</button>
+            <button type="button" class="style-btn" role="radio" data-s="2">Charme<br>&amp; suite</button>
+          </div>
+
+          <div class="extras-list" id="extras-list"></div>
+        </div>
+
+        <div>
+          <div class="bars-box" id="bars-box"></div>
+          <div class="all-compare">
+            <h4>Tutte e quattro le rotte a confronto (a testa)</h4>
+            <div id="all-cmp"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="versus">
+        <h3>Metti due rotte fianco a fianco</h3>
+        <div class="versus-grid">
+          <div class="v-col" id="vc-a">
+            <select class="v-select" id="sel-a" aria-label="Prima rotta da confrontare"></select>
+            <div id="vb-a"></div>
+          </div>
+          <div class="v-col" id="vc-b">
+            <select class="v-select" id="sel-b" aria-label="Seconda rotta da confrontare"></select>
+            <div id="vb-b"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 06: KIT DIGITALE CINA & CHECKLIST ==================== -->
+  <section class="sec" id="kit">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06 · KIT CINA</span>
+        <h2>Cina senza stress: cosa preparare prima</h2>
+        <p>La Cina oggi è sicurissima, rapidissima e iper-digitale — ma vive su un ecosistema tutto suo. Con questi sei accorgimenti sistemati da Milano prima di decollare, tutto fila liscio come un orologio.</p>
+      </div>
+
+      <div class="kit-grid" id="kit-grid"></div>
+
+      <div class="check-wrap">
+        <div class="check-top">
+          <h3>Tabella di marcia prenotazioni · <span id="chk-route"></span></h3>
+          <span class="check-stat" id="chk-stat"></span>
+        </div>
+        <div class="check-bar" aria-hidden="true"><i id="chk-fill"></i></div>
+        <ol class="check-list" id="check-list"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p>
+      Dossier di viaggio preparato per Matteo &amp; Linda · Partenza da Milano Malpensa (MXP), fine maggio – inizio giugno 2027.
+      Esenzione visto 30 giorni per passaporto italiano confermata fino al 31 dicembre 2028; feste cinesi 2027 verificate sul calendario ufficiale (Dragon Boat Festival: 9 giugno 2027). Orari dei treni Gaotie e tariffe aeree vanno verificati prima dell'emissione.
+    </p>
+    <a class="foot-top" href="#inizio">Torna all'inizio ↑</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tavola fotografica a schermo intero" hidden>
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Chiudi">&times;</button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Foto precedente">&#8249;</button>
+  <figure class="lb-fig">
+    <img id="lb-img" src="" alt="">
+    <figcaption><span id="lb-cap"></span><small id="lb-sub"></small><small id="lb-num"></small></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Foto successiva">&#8250;</button>
+</div>
+
+<script>
+{
+const PLATES = {
+  muraglia: {
+    src: 'foto/muraglia.webp',
+    title: 'Grande Muraglia a Jinshanling',
+    sub: 'Pechino · Alba nella nebbia di fine maggio',
+    coord: '40°40′N 117°14′E · 680 m'
+  },
+  zhangjiajie: {
+    src: 'foto/zhangjiajie.webp',
+    title: 'Pilastri di quarzo di Wulingyuan',
+    sub: 'Zhangjiajie · Mare di nuvole del mattino',
+    coord: '29°19′N 110°28′E · 1.080 m'
+  },
+  yunnan: {
+    src: 'foto/yunnan.webp',
+    title: 'Tetti Naxi e Montagna del Drago di Giada',
+    sub: 'Lijiang & Yunnan · Aria tersa pre-monsonica',
+    coord: '26°52′N 100°14′E · 2.400 m'
+  },
+  chengdu: {
+    src: 'foto/chengdu.webp',
+    title: 'Casa da tè in cortile di bambù',
+    sub: 'Chengdu · Rituale del gaiwan in porcellana celadon',
+    coord: '30°39′N 104°04′E · 500 m'
+  },
+  guilin: {
+    src: 'foto/guilin.webp',
+    title: 'Picchi carsici sul fiume Li',
+    sub: 'Yangshuo · Alba d’inchiostro sull’acqua calma',
+    coord: '24°46′N 110°29′E · 150 m'
+  },
+  shanghai: {
+    src: 'foto/shanghai.webp',
+    title: 'Il Bund e Pudong all’ora blu',
+    sub: 'Shanghai · Art Déco di fronte allo skyline',
+    coord: '31°14′N 121°29′E · 4 m'
+  }
+};
+
+/* Coordinate proiettate sulla silhouette SVG 820x560 */
+const CITIES = {
+  pek: { name: 'Pechino', hanzi: '北京', x: 585, y: 185, clima: '25° / 13° · asciutto', dish: 'Anatra laccata cotta su legno di giuggiolo (Siji Minfu o DaDong) e ravioli negli hutong di Dongcheng.', desc: 'La scala imperiale della Città Proibita, il silenzio degli hutong alle sette del mattino e la Muraglia selvaggia di Jinshanling senza pullman turistici.' },
+  xiy: { name: "Xi'an", hanzi: '西安', x: 472, y: 274, clima: '27° / 15° · sereno', dish: 'Biangbiang noodles tirati a mano, roujiamo croccante e spiedini al cumino nel quartiere musulmano.', desc: 'Punto zero della Via della Seta: l’Esercito di Terracotta al mattino presto e un giro in bici al tramonto sui 14 km delle mura Ming.' },
+  ctu: { name: 'Chengdu', hanzi: '成都', x: 404, y: 332, clima: '25° / 17° · mite', dish: 'Mapo tofu autentico, dan dan noodles, tè al gelsomino in gaiwan al Parco del Popolo e hotpot al pepe del Sichuan.', desc: 'La capitale più lenta e godereccia della Cina: panda giganti all’apertura del parco, case da tè sotto il bambù e vita di strada rilassata.' },
+  pvg: { name: 'Shanghai', hanzi: '上海', x: 642, y: 325, clima: '26° / 18° · brezza', dish: 'Xiaolongbao al brodo di granchio (Jia Jia Tang Bao), caffè specialty nella Concessione Francese e cena vista Huangpu.', desc: 'Viali alberati di platani, ville Art Déco nella Concessione Francese e il contrasto vertiginoso con le torri di Pudong illuminate al crepuscolo.' },
+  dyg: { name: 'Zhangjiajie', hanzi: '张家界', x: 492, y: 368, clima: '24° / 16° · nebbie', dish: 'Sanxiaguo (stufato Tujia in pentola di ferro) e pesce di fiume piccante a Wulingyuan.', desc: 'Oltre tremila pinnacoli di arenaria sospesi tra le nuvole mattutine, sentieri sospesi nella foresta e la porta naturale del Monte Tianmen.' },
+  fhg: { name: 'Fenghuang', hanzi: '凤凰', x: 474, y: 396, clima: '25° / 17° · mite', dish: 'Anatra al sangue d’anatra in stile Miao e dolci allo zenzero preparati a mano sul ponte.', desc: 'La città della Fenice: case di legno su palafitte affacciate sul fiume Tuojiang, magica all’alba prima dell’arrivo dei gruppi e di sera tra le lanterne.' },
+  ckg: { name: 'Chongqing', hanzi: '重庆', x: 438, y: 356, clima: '27° / 20° · caldo', dish: 'Chongqing xiaomian (noodles piccanti a colazione) e hotpot a nove scomparti affacciati sullo Yangtze.', desc: 'Una metropoli tridimensionale costruita su ripide gole fluviali: piazze al 22° piano, monorotaia che attraversa un grattacielo e funivia sullo Yangtze.' },
+  ljg: { name: 'Lijiang', hanzi: '丽江', x: 352, y: 406, clima: '22° / 11° · terso', dish: 'Funghi selvatici dello Yunnan in brodo chiaro, formaggio di latte di yak alla piastra e tè Pu-erh invecchiato.', desc: 'Canali di acqua glaciale, cortili in legno della minoranza Naxi a Shuhe (molto più quieta del centro) e la vetta innevata del Drago di Giada sullo sfondo.' },
+  tlg: { name: 'Gola della Tigre', hanzi: '虎跳峡', x: 344, y: 386, clima: '20° / 9° · alpino', dish: 'Cena semplice sulla terrazza della Halfway Guesthouse guardando la parete di 3.000 metri davanti al tè caldo.', desc: 'Uno dei trekking panoramici più belli del mondo: due giorni sul sentiero alto sospeso sopra le rapide dello Yangtze, tra vette oltre i 5.300 metri.' },
+  dig: { name: 'Shangri-La', hanzi: '香格里拉', x: 334, y: 365, clima: '17° / 5° · frizzante', dish: 'Hotpot di carne di yak con funghi matsutake, focaccia d’orzo e tè al burro.', desc: 'A 3.200 metri sul bordo dell’altopiano tibetano: il grande monastero di Songzanlin dorato all’alba, ruote di preghiera e prati fioriti di rododendri.' },
+  dlu: { name: 'Dali', hanzi: '大理', x: 346, y: 432, clima: '23° / 13° · ideale', dish: 'Pesce del lago Erhai con prugne acide e Rushan (sfoglia croccante di latte alla rosa).', desc: 'Ritmo lento tra il lago Erhai da costeggiare in bici elettrica, borghi Bai imbiancati a calce come Xizhou e i monti Cangshan alle spalle.' },
+  hsn: { name: 'Huangshan', hanzi: '黄山', x: 604, y: 348, clima: '19° / 12° · nuvole', dish: 'Pesce mandarino fermentato dell’Anhui (Chou Guiyu) e tè verde Mao Feng appena raccolto.', desc: 'Il Monte Giallo che ha ispirato mille anni di pittura cinese: si dorme in vetta per vedere l’alba emergere da un mare di nuvole tra pini millenari.' },
+  kwl: { name: 'Guilin & Yangshuo', hanzi: '阳朔', x: 502, y: 444, clima: '27° / 20° · rigoglioso', dish: 'Guilin mifen (spaghetti di riso con brodo d’ossa e sottaceti) e pesce alla birra locale a Yangshuo.', desc: 'Colline carsiche verticali che spuntano dalle risaie: zattera di bambù sullo Yulong al mattino presto e chilometri in bici elettrica lungo il fiume Li.' },
+  hkg: { name: 'Hong Kong', hanzi: '香港', x: 548, y: 486, clima: '29° / 24° · tropicale', dish: 'Dim sum a vapore in cestini di bambù, oca arrosto croccante e cocktail su un rooftop affacciato sul Victoria Harbour.', desc: 'Il finale perfetto in stile cinematografico: Star Ferry al tramonto, tram a due piani, Victoria Peak e volo diretto Cathay Pacific per rientrare a Malpensa.' }
+};
+
+const ROUTES = [
+  {
+    id: 'classica',
+    num: '01',
+    cjk: '京川滬',
+    name: "L'Impero e il Futuro",
+    short: 'Pechino · Xi’an · Chengdu · Shanghai',
+    flight: 'MXP → PEK / PVG → MXP',
+    flightNote: 'Air China open-jaw diretto (0 scali)',
+    days: 16,
+    ferie: 9,
+    pace: 'Equilibrato · 4 basi',
+    maxAlt: '680 m',
+    climateTag: 'Clima 9/10',
+    accent: '#2B5B52',
+    accentSoft: '#DCE7E4',
+    heroPlate: 'muraglia',
+    gallery: ['muraglia', 'chengdu', 'shanghai'],
+    regions: ['nord', 'xian', 'sichuan', 'est'],
+    stops: ['pek', 'xiy', 'ctu', 'pvg'],
+    legs: [
+      { from: 'MXP', to: 'PEK', mode: 'air', code: 'CA950', dur: '10h 05m', note: 'Diretto notturno da Malpensa' },
+      { from: 'pek', to: 'xiy', mode: 'rail', code: 'G87 · 350 km/h', dur: '4h 20m', note: 'Pechino Ovest → Xi’an Nord' },
+      { from: 'xiy', to: 'ctu', mode: 'rail', code: 'D1917 · 250 km/h', dur: '3h 35m', note: 'Attraversa i monti Qinling' },
+      { from: 'ctu', to: 'pvg', mode: 'air', code: 'MU / CA', dur: '2h 45m', note: 'Volo interno veloce (o G-Train 10h)' },
+      { from: 'PVG', to: 'MXP', mode: 'air', code: 'CA967 / MU', dur: '11h 35m', note: 'Diretto rientro a Malpensa' }
+    ],
+    why: 'La sintesi più pulita se è la prima volta insieme in Cina: quattro città dal carattere opposto, collegate senza sforzo da voli diretti da Malpensa e treni ad alta velocità. Si passa dalla Muraglia nebbiosa ai cortili del tè di Chengdu fino allo skyline di Shanghai senza mai fare le corse.',
+    con: 'Include tre grandi metropoli: per avere vero respiro naturale conviene dedicare una giornata piena alla Muraglia meno battuta (Jinshanling o Mutianyu presto) e una gita tra i canali di Suzhou.',
+    costs: { volo: 740, hotel: 560, treni: 260, cibo: 340, ingressi: 180 },
+    extras: [
+      { n: 'Driver privato per alba a Jinshanling (Muraglia selvaggia)', c: 95 },
+      { n: 'Upgrade Prima Classe sui treni Gaotie (2 tratte lunghe)', c: 75 },
+      { n: 'Cena degustazione anatra laccata & tea house privata', c: 85 },
+      { n: 'Notte in boutique Siheyuan (cortile storico negli hutong)', c: 110 }
+    ],
+    chapters: [
+      {
+        city: 'Pechino', hanzi: '北京', nights: '4 notti', stay: 'Dongcheng / zona hutong di Gulou',
+        food: 'Anatra laccata da Siji Minfu, ravioli e colazione jianbing',
+        days: [
+          { d: 1, date: 'Sab 22 Mag', t: 'Decollo da Malpensa', x: 'Volo diretto serale Air China MXP → PEK. Si dorme a bordo e si atterra la mattina dopo già sul fuso (+6 ore).', tag: 'Volo CA · 10h 05m' },
+          { d: 2, date: 'Dom 23 Mag', t: 'Hutong, Tempio dei Lama e Parco Jingshan', x: 'Check-in lento, passeggiata tra i vicoli di Wudaoying e vista al tramonto sui tetti dorati della Città Proibita dalla collina Jingshan.', tag: 'Jet-lag soft' },
+          { d: 3, date: 'Lun 24 Mag', t: 'Muraglia a Jinshanling o Mutianyu', x: 'Partenza alle 7:00 per camminare sul crinale semi-deserto di Jinshanling (o Mutianyu con discesa in toboga). Rientro per cena anatra laccata.', tag: 'Escursione · 6–8 km' },
+          { d: 4, date: 'Mar 25 Mag', t: 'Città Proibita e Tempio del Cielo', x: 'Ingresso al mattino (chiusa il lunedì, quindi martedì è perfetto!). Pomeriggio tra i pini del Tempio del Cielo e i balli dei locali.', tag: 'Prenotare 7 gg prima' },
+          { d: 5, date: 'Mer 26 Mag', t: 'Palazzo d’Estate e treno Gaotie per Xi’an', x: 'Mattinata sul lago Kunming tra padiglioni sul lago, poi treno ad alta velocità delle 14:00 verso Xi’an.', tag: 'G87 · 4h 20m' }
+        ]
+      },
+      {
+        city: "Xi'an", hanzi: '西安', nights: '2 notti', stay: 'Dentro le mura Ming (South Gate)',
+        food: 'Biangbiang noodles, roujiamo e mercato serale musulmano',
+        days: [
+          { d: 6, date: 'Gio 27 Mag', t: 'Esercito di Terracotta e mura in bicicletta', x: 'Arrivo alle 8:30 alle fosse di Terracotta prima dei bus. Nel tardo pomeriggio bici in coppia sull’anello delle mura Ming al tramonto.', tag: '14 km in piano' },
+          { d: 7, date: 'Ven 28 Mag', t: 'Grande Moschea, Pagoda e Gaotie verso il Sichuan', x: 'Mattina tra i giardini silenziosi della Grande Moschea in legno, poi treno attraverso le gallerie dei monti Qinling fino a Chengdu.', tag: 'D1917 · 3h 35m' }
+        ]
+      },
+      {
+        city: 'Chengdu', hanzi: '成都', nights: '3 notti', stay: 'Kuanzhai Alley o quartiere Taikoo Li',
+        food: 'Tè al gelsomino al Parco del Popolo, hotpot e ravioli Zhong',
+        days: [
+          { d: 8, date: 'Sab 29 Mag', t: 'Panda giganti all’alba e case da tè', x: 'Alle 7:30 alla Base dei Panda (quando mangiano il bambù e fa fresco). Pomeriggio lentissimo tra poltrone di bambù alla Heming Teahouse.', tag: 'Mattina presto' },
+          { d: 9, date: 'Dom 30 Mag', t: 'Grande Buddha di Leshan o Monte Qingcheng', x: 'Gita in treno veloce (45 min): il Buddha scavato nella roccia alta 71 m sul fiume oppure i sentieri taoisti nella foresta del Qingcheng.', tag: 'Treno 45 min A/R' },
+          { d: 10, date: 'Lun 31 Mag', t: 'Monastero Wenshu e volo serale su Shanghai', x: 'Colazione vegetariana nel cortile del monastero Wenshu, shopping artigianale a Dongjiao Jiyi e volo diretto verso Shanghai.', tag: 'Volo interno · 2h 45m' }
+        ]
+      },
+      {
+        city: 'Shanghai & Suzhou', hanzi: '上海 · 苏州', nights: '5 notti', stay: 'Ex Concessione Francese (Xuhui)',
+        food: 'Xiaolongbao, ristoranti contemporanei di Anfu Road, cocktail sul Bund',
+        days: [
+          { d: 11, date: 'Mar 1 Giu', t: 'Concessione Francese e Bund al crepuscolo', x: 'Mattina a piedi sotto i platani di Wukang Road e Anfu Road; sera lungo il Bund quando si accendono le torri di Pudong.', tag: 'Passeggiata urbana' },
+          { d: 12, date: 'Mer 2 Giu', t: 'Giardini classici di Suzhou (Festa della Repubblica)', x: '25 minuti di Gaotie da Hongqiao: Giardino del Maestro delle Reti, canali di Pingjiang Road e museo firmato I. M. Pei.', tag: 'G-Train · 25 min' },
+          { d: 13, date: 'Gio 3 Giu', t: 'Pudong, Giardino Yu e Museo di Shanghai Est', x: 'Salita sulla Shanghai Tower (632 m) con cielo limpido, tè nella storica Huxinting Teahouse e bronzi Shang nel nuovo museo.', tag: 'Architettura & arte' },
+          { d: 14, date: 'Ven 4 Giu', t: 'Borgo sull’acqua di Zhujiajiao o West Bund', x: 'Mattinata rilassata tra ponti di pietra di Zhujiajiao o gallerie d’arte lungo il fiume al West Bund. Cena d’addio speciale con Linda.', tag: 'Giorno lento' },
+          { d: 15, date: 'Sab 5 Giu', t: 'Ultime compere, Maglev e volo di rientro', x: 'Mattinata libera per tè e porcellane, treno a levitazione magnetica Maglev (300 km/h) per Pudong e volo notturno diretto per Malpensa.', tag: 'Maglev · 8 min' },
+          { d: 16, date: 'Dom 6 Giu', t: 'Atterraggio a Milano Malpensa', x: 'Arrivo al mattino presto a MXP, con tutta la domenica libera prima di tornare in ufficio.', tag: 'Rientro prima del 9 giu' }
+        ]
+      }
+    ],
+    bookings: [
+      ['Gennaio – Febbraio', 'Voli open-jaw MXP → PEK / PVG → MXP', 'Con Air China o China Eastern un biglietto multitratta diretto costa spesso quanto un A/R classico.'],
+      ['Marzo', 'Hotel boutique a Pechino, Chengdu e Shanghai', 'Cancellazione gratuita su Trip.com: gli hotel con cortile (Siheyuan) negli hutong finiscono presto.'],
+      ['Aprile', 'eSIM Asia/Cina + configurazione Alipay & WeChat Pay', 'Verificare passaporto e carta italiana in Alipay da casa: in viaggio basta inquadrare il QR.'],
+      ['15 giorni prima', 'Biglietti treni Gaotie (Pechino–Xi’an–Chengdu–Suzhou)', 'Su Trip.com si può prenotare in anticipo: l’app emette il biglietto appena aprono le vendite a -15 gg.'],
+      ['7 giorni prima', 'Ingresso Città Proibita e Museo Nazionale', 'Aprono alle 20:00 ora di Pechino (14:00 italiane) 7 giorni prima. Indispensabile prenotarli subito.'],
+      ['3–5 giorni prima', 'Base Panda di Chengdu & Esercito di Terracotta', 'Biglietto fascia mattutina (7:30–8:30) per evitare caldo e gruppi organizzati.']
+    ]
+  },
+  {
+    id: 'avatar',
+    num: '02',
+    cjk: '京湘渝',
+    name: 'Pietra, Nebbia e Neon',
+    short: 'Pechino · Zhangjiajie · Fenghuang · Chongqing · Shanghai',
+    flight: 'MXP → PEK / PVG → MXP',
+    flightNote: 'Air China open-jaw diretto (o rientro Hainan da CKG)',
+    days: 16,
+    ferie: 9,
+    pace: 'Dinamico · 5 basi',
+    maxAlt: '1.518 m',
+    climateTag: 'Clima 8/10',
+    accent: '#244563',
+    accentSoft: '#DAE4EE',
+    heroPlate: 'zhangjiajie',
+    gallery: ['zhangjiajie', 'muraglia', 'shanghai'],
+    regions: ['nord', 'hunan', 'sichuan', 'est'],
+    stops: ['pek', 'dyg', 'fhg', 'ckg', 'pvg'],
+    legs: [
+      { from: 'MXP', to: 'PEK', mode: 'air', code: 'CA950', dur: '10h 05m', note: 'Diretto da Malpensa' },
+      { from: 'pek', to: 'dyg', mode: 'air', code: 'CA / CZ', dur: '2h 35m', note: 'Volo diretto Pechino → Zhangjiajie' },
+      { from: 'dyg', to: 'fhg', mode: 'rail', code: 'G6431 · 250 km/h', dur: '1h 05m', note: 'Treno veloce nel verde dello Hunan' },
+      { from: 'fhg', to: 'ckg', mode: 'rail', code: 'G-Train', dur: '3h 10m', note: 'Fenghuang → Chongqing Nord' },
+      { from: 'ckg', to: 'pvg', mode: 'air', code: 'MU / FM', dur: '2h 25m', note: 'Oppure rientro diretto CKG → MXP!' }
+    ],
+    why: 'L’itinerario più scenografico e sorprendente visivamente: unisce la solennità millenaria di Pechino ai pilastri sospesi nella nebbia di Zhangjiajie, i ponti illuminati di Fenghuang e la follia architettonica cyberpunk di Chongqing — un viaggio che sembra attraversare tre pianeti diversi.',
+    con: 'Ritmo più serrato (5 basi in 16 giorni) e qualche fila alle funivie di Zhangjiajie se non si entra presto. A fine maggio le nebbie del mattino sono magiche, ma conviene mettere in valigia un guscio leggero anti-pioggia.',
+    costs: { volo: 760, hotel: 520, treni: 310, cibo: 310, ingressi: 240 },
+    extras: [
+      { n: 'Biglietti VIP salta-coda funivie & ascensore Bailong', c: 70 },
+      { n: 'Lodge di design affacciato sulle gole a Wulingyuan', c: 120 },
+      { n: 'Crociera serale sui due fiumi a Chongqing + cena hotpot', c: 65 },
+      { n: 'Escursione privata Muraglia a Jinshanling', c: 95 }
+    ],
+    chapters: [
+      {
+        city: 'Pechino', hanzi: '北京', nights: '3 notti', stay: 'Dongcheng / Hutong',
+        food: 'Anatra laccata, noodles zhajiangmian e cocktail nascosti negli hutong',
+        days: [
+          { d: 1, date: 'Sab 22 Mag', t: 'Volo notturno da Malpensa', x: 'Partenza serale MXP → PEK senza scali.', tag: 'Volo diretto' },
+          { d: 2, date: 'Dom 23 Mag', t: 'Hutong, lago Houhai e Jingshan', x: 'Primo impatto dolce tra templi, vicoli in mattoni grigi e panorama al tramonto.', tag: 'Arrivo a PEK' },
+          { d: 3, date: 'Lun 24 Mag', t: 'Grande Muraglia a Mutianyu / Jinshanling', x: 'Giornata intera sulla Muraglia tra torri Ming e boschi verdi di fine maggio.', tag: '6–8 km sul crinale' },
+          { d: 4, date: 'Mar 25 Mag', t: 'Città Proibita e volo per lo Hunan', x: 'Mattinata nella Città Proibita (aperta dal martedì), poi volo tardo pomeriggio verso Zhangjiajie.', tag: 'Volo · 2h 35m' }
+        ]
+      },
+      {
+        city: 'Zhangjiajie', hanzi: '张家界', nights: '3 notti', stay: 'Wulingyuan (ingresso est del parco)',
+        food: 'Stufato Tujia Sanxiaguo e tè verde locale di montagna',
+        days: [
+          { d: 5, date: 'Mer 26 Mag', t: 'Yuanjiajie e Montagne di Tianzi', x: 'Ingresso alle 7:30: ascensore Bailong scavato nella parete, ponte naturale e i pilastri di quarzo nella nebbia.', tag: 'Parco · biglietto 4 gg' },
+          { d: 6, date: 'Gio 27 Mag', t: 'Torrente della Frusta d’Oro e Huangshizhai', x: 'Camminata nel fondo della gola tra scimmie e ruscelli cristallini, poi salita sul balcone più silenzioso del parco.', tag: 'Trekking · 12 km' },
+          { d: 7, date: 'Ven 28 Mag', t: 'Monte Tianmen e treno per Fenghuang', x: 'La funivia più lunga del mondo (7,5 km dal centro città!) fino alla Porta del Cielo e alle passerelle di vetro. Treno serale per Fenghuang.', tag: 'G6431 · 1h 05m' }
+        ]
+      },
+      {
+        city: 'Fenghuang', hanzi: '凤凰', nights: '1 notte', stay: 'Boutique hotel vista fiume Tuojiang',
+        food: 'Cibo di strada Miao lungo il fiume e pesciolini croccanti',
+        days: [
+          { d: 8, date: 'Sab 29 Mag', t: 'Alba sulle palafitte e treno per Chongqing', x: 'Sveglia alle 6:30 per godersi la città sull’acqua immersa nella bruma e nel silenzio assoluto. Nel pomeriggio Gaotie verso Chongqing.', tag: 'G-Train · 3h 10m' }
+        ]
+      },
+      {
+        city: 'Chongqing', hanzi: '重庆', nights: '3 notti', stay: 'Jiefangbei o Nanbin Road (vista skyline)',
+        food: 'Hotpot piccante di Chongqing, xiaomian e bar panoramici sul fiume',
+        days: [
+          { d: 9, date: 'Dom 30 Mag', t: 'La città verticale: Liziba, Raffles e Hongyadong', x: 'La monorotaia che entra letteralmente dentro un condominio, le scalinate di Shibati e il labirinto illuminato di Hongyadong di sera.', tag: 'Metropoli 8D' },
+          { d: 10, date: 'Lun 31 Mag', t: 'Funivia sullo Yangtze e sculture di Dazu (opzionale)', x: 'Attraversamento sospeso sopra lo Yangtze, quartiere artistico Testbed 2 o gita alle grotte rupestri UNESCO di Dazu.', tag: 'Cultura & skyline' },
+          { d: 11, date: 'Mar 1 Giu', t: 'Mercati sotterranei e volo per Shanghai', x: 'Mattinata lenta tra caffè indipendenti sulle colline, poi volo verso la costa (in alternativa si può rientrare diretti da CKG a MXP con Hainan).', tag: 'Volo · 2h 25m' }
+        ]
+      },
+      {
+        city: 'Shanghai', hanzi: '上海', nights: '4 notti', stay: 'Concessione Francese',
+        food: 'Xiaolongbao, bistrot di Wukang Road e brunch sul Bund',
+        days: [
+          { d: 12, date: 'Mer 2 Giu', t: 'Concessione Francese e relax', x: 'Dopo tanta montagna e cemento verticale, Shanghai accoglie con i suoi viali alberati e le caffetterie di design.', tag: '2 Giugno · riposo attivo' },
+          { d: 13, date: 'Gio 3 Giu', t: 'Gita ai giardini di Suzhou', x: '25 minuti di treno veloce per i giardini UNESCO e i canali in pietra di Suzhou.', tag: 'G-Train · 25 min' },
+          { d: 14, date: 'Ven 4 Giu', t: 'Bund, Pudong e ultima serata speciale', x: 'Salita panoramica su Pudong e cena sul fiume di fronte allo skyline illuminato.', tag: 'Gran finale' },
+          { d: 15, date: 'Sab 5 Giu', t: 'Ultima mattina e volo notturno PVG → MXP', x: 'Maglev per Pudong e volo diretto verso Milano.', tag: 'Diretto MXP' },
+          { d: 16, date: 'Dom 6 Giu', t: 'Arrivo a Milano Malpensa', x: 'Rientro comodo la domenica mattina.', tag: 'Fine viaggio' }
+        ]
+      }
+    ],
+    bookings: [
+      ['Gennaio – Febbraio', 'Volo open-jaw MXP → PEK / PVG → MXP (o CKG → MXP)', 'Controllare anche Hainan Airlines diretto da Chongqing per risparmiare un volo interno.'],
+      ['Marzo', 'Hotel a Wulingyuan e camera vista fiume a Fenghuang', 'A Fenghuang scegliere una stanza lontana dai bar rumorosi (zona a monte del ponte Hongqiao).'],
+      ['Aprile', 'eSIM + Alipay + Apple Maps / Amap', 'A Chongqing il GPS su più livelli stradali è fondamentale: Amap/Apple Maps gestiscono bene i piani sovrapposti.'],
+      ['15 giorni prima', 'Treni Gaotie Zhangjiajie → Fenghuang → Chongqing', 'Tratte molto richieste nei weekend: pre-prenotare su Trip.com.'],
+      ['7 giorni prima', 'Città Proibita + fascia oraria Monte Tianmen', 'Sul Monte Tianmen scegliere Linea A (salita in funivia lunga dal centro, discesa in navetta).']
+    ]
+  },
+  {
+    id: 'yunnan',
+    num: '03',
+    cjk: '蜀滇藏',
+    name: 'Sotto le Nuvole del Sud',
+    short: 'Chengdu · Lijiang · Gola della Tigre · Shangri-La · Dali',
+    flight: 'MXP ↔ TFU (Chengdu)',
+    flightNote: 'Air China A350 diretto non-stop A/R da Malpensa',
+    days: 16,
+    ferie: 9,
+    pace: 'Lento & alpino · 5 basi',
+    maxAlt: '3.300 m',
+    climateTag: 'Clima 10/10',
+    accent: '#8A5E25',
+    accentSoft: '#EFE4D2',
+    heroPlate: 'yunnan',
+    gallery: ['yunnan', 'chengdu', 'guilin'],
+    regions: ['sichuan', 'yunnan'],
+    stops: ['ctu', 'ljg', 'tlg', 'dig', 'dlu'],
+    legs: [
+      { from: 'MXP', to: 'TFU', mode: 'air', code: 'CA446 · A350', dur: '10h 55m', note: 'Diretto Malpensa → Chengdu Tianfu' },
+      { from: 'ctu', to: 'ljg', mode: 'air', code: 'CA / 3U', dur: '1h 25m', note: 'Volo breve verso l’altopiano (2.400 m)' },
+      { from: 'ljg', to: 'tlg', mode: 'rail', code: 'Auto/bus · 2h', dur: '2h 00m', note: 'Avvicinamento alla Gola del Salto della Tigre' },
+      { from: 'tlg', to: 'dig', mode: 'rail', code: 'Auto/treno', dur: '2h 15m', note: 'Salita a Shangri-La (3.200 m)' },
+      { from: 'dig', to: 'dlu', mode: 'rail', code: 'C-Train · Lijiang–Dali', dur: '3h 40m', note: 'Ferrovia panoramica alpina dello Yunnan' },
+      { from: 'dlu', to: 'ctu', mode: 'air', code: 'Volo o treno via Kunming', dur: '1h 45m', note: 'Rientro su Chengdu per diretto MXP' }
+    ],
+    why: 'Se volete il miglior clima assoluto di tutta la Cina tra fine maggio e inizio giugno, aria di montagna, zero afa, piccoli boutique hotel in legno, trekking spettacolare e cultura tibetana di confine. Sull’altopiano dello Yunnan in questa finestra fioriscono i rododendri prima delle piogge estive.',
+    con: 'Non tocca le icone classiche (Muraglia, Pechino, Shanghai) e si dorme fino a 3.200 m a Shangri-La: la salita è comunque graduale (2.400 m → 2.650 m → 3.200 m), quindi l’acclimatamento è naturale.',
+    costs: { volo: 690, hotel: 480, treni: 230, cibo: 280, ingressi: 160 },
+    extras: [
+      { n: 'Transfer bagagli durante i 2 giorni nella Gola della Tigre', c: 35 },
+      { n: 'Boutique courtyard Naxi di charme a Shuhe & Xizhou', c: 130 },
+      { n: 'Giornata con driver locale tra villaggi tibetani a Shangri-La', c: 90 },
+      { n: 'Degustazione tè Pu-erh d’annata & cena funghi selvatici', c: 70 }
+    ],
+    chapters: [
+      {
+        city: 'Chengdu', hanzi: '成都', nights: '3 notti', stay: 'Cortile tranquillo vicino Wenshu o Taikoo Li',
+        food: 'Tè in bambù, hotpot del Sichuan e street food di Kui Xing Lou',
+        days: [
+          { d: 1, date: 'Sab 22 Mag', t: 'Volo diretto Air China da Malpensa', x: 'A350 non-stop MXP → Chengdu Tianfu (TFU).', tag: 'Volo diretto A350' },
+          { d: 2, date: 'Dom 23 Mag', t: 'Atterraggio, Parco del Popolo e prima sera lenta', x: 'Ripresa del ritmo tra una tazza di tè al gelsomino e i vicoli storici di Kuanzhai.', tag: '500 m s.l.m.' },
+          { d: 3, date: 'Lun 24 Mag', t: 'Panda giganti all’alba e Sichuan autentico', x: 'Mattinata alla Panda Base, pomeriggio al Monastero Wenshu e sera tra piatti speziati.', tag: 'Giornata piena' },
+          { d: 4, date: 'Mar 25 Mag', t: 'Volo mattutino sull’altopiano di Lijiang', x: 'Un’ora e mezza di volo per atterrare a 2.400 m tra tetti di tegole scure e cime innevate.', tag: 'Volo · 1h 25m' }
+        ]
+      },
+      {
+        city: 'Lijiang & Shuhe', hanzi: '丽江 · 束河', nights: '3 notti', stay: 'Borgo antico di Shuhe o Baisha (lontano dalla folla)',
+        food: 'Funghi selvatici in brodo, trota di torrente e caffè tostato dello Yunnan',
+        days: [
+          { d: 5, date: 'Mer 26 Mag', t: 'Baisha, affreschi Ming e Lago del Drago Nero', x: 'Bici elettrica tra i villaggi Naxi di Baisha con la parete del Drago di Giada (5.596 m) riflessa nell’acqua.', tag: '2.400 m · acclimatamento' },
+          { d: 6, date: 'Gio 27 Mag', t: 'Valle della Luna Blu o sentieri ai piedi del ghiacciaio', x: 'Laghi turchesi ai piedi della montagna sacra e pomeriggio nei vicoli in pietra di Shuhe.', tag: 'Acqua glaciale' }
+        ]
+      },
+      {
+        city: 'Gola del Salto della Tigre', hanzi: '虎跳峡', nights: '2 notti', stay: 'Tea Horse & Halfway Guesthouse (terrazze panoramiche)',
+        food: 'Cene calde in rifugio panoramico affacciati sui 5.000 m',
+        days: [
+          { d: 7, date: 'Ven 28 Mag', t: 'Sentiero alto fino a Tea Horse / Halfway', x: 'Si lasciano i bagagli grandi (recapitati in fondo alla gola) e si cammina leggeri sui 28 tornanti con viste vertiginose sulle rapide dello Yangtze.', tag: 'Trekking · 14 km · +650 m' },
+          { d: 8, date: 'Sab 29 Mag', t: 'Cascate, discesa alle rapide e salita a Shangri-La', x: 'Mattinata sul balcone di Halfway verso Tina’s Guesthouse, discesa fino al fiume e trasferimento verso l’altopiano tibetano.', tag: 'Trekking · 9 km' }
+        ]
+      },
+      {
+        city: 'Shangri-La', hanzi: '香格里拉', nights: '3 notti', stay: 'Città vecchia di Dukezong',
+        food: 'Hotpot di yak, pane tibetano e tè al burro',
+        days: [
+          { d: 9, date: 'Dom 30 Mag', t: 'Monastero di Songzanlin all’alba', x: 'Il “piccolo Potala” dello Yunnan illuminato dal sole del mattino, poi passeggiata intorno al lago Napa tra yak al pascolo.', tag: '3.200 m' },
+          { d: 10, date: 'Lun 31 Mag', t: 'Parco di Pudacuo tra rododendri e foreste d’alta quota', x: 'Passerelle di legno attorno ai laghi alpini di Shudu e Bita in piena fioritura di fine maggio.', tag: 'Natura alpina' },
+          { d: 11, date: 'Mar 1 Giu', t: 'Treno panoramico verso Dali', x: 'Nuova linea ferroviaria tra gole e tunnel fino alle rive del lago Erhai (1.980 m).', tag: 'Treno · 3h 40m' }
+        ]
+      },
+      {
+        city: 'Dali & rientro Chengdu', hanzi: '大理 · 成都', nights: '4 notti', stay: 'Xizhou o lato ovest del lago Erhai',
+        food: 'Sfoglie di latte Rushan, tè tre-corsi Bai e caffè vista lago',
+        days: [
+          { d: 12, date: 'Mer 2 Giu', t: 'In bici lungo il lago Erhai e villaggio di Xizhou', x: 'Corsia ciclabile solo pedoni/bici affacciata sull’acqua, case tradizionali Bai e campi verdi di grano.', tag: '2 Giugno · giorno lento' },
+          { d: 13, date: 'Gio 3 Giu', t: 'Tre Pagode, funivia sui monti Cangshan e città vecchia', x: 'Sentiero in quota tra nubi e cascate sopra il lago, poi sera tranquilla nei cortili di Dali.', tag: 'Panorama sul lago' },
+          { d: 14, date: 'Ven 4 Giu', t: 'Rientro su Chengdu e ultima cena Sichuan', x: 'Volo breve Dali → Chengdu e ultima serata di shopping, tè e cucina del Sichuan.', tag: 'Volo · 1h 45m' },
+          { d: 15, date: 'Sab 5 Giu', t: 'Volo diurno/notturno diretto TFU → MXP', x: 'Rientro diretto su Malpensa con Air China.', tag: 'Diretto MXP' },
+          { d: 16, date: 'Dom 6 Giu', t: 'Arrivo a Milano Malpensa', x: 'Rientro a casa con un giorno di respiro.', tag: 'Fine viaggio' }
+        ]
+      }
+    ],
+    bookings: [
+      ['Gennaio – Febbraio', 'Volo A/R diretto Air China MXP ↔ TFU (Chengdu)', 'Spesso il diretto più conveniente da Malpensa verso la Cina sud-occidentale.'],
+      ['Marzo', 'Courtyard boutique a Shuhe, Dukezong e Xizhou', 'Nello Yunnan le case tradizionali ristrutturate da architetti locali hanno un rapporto qualità/prezzo pazzesco.'],
+      ['Aprile', 'eSIM + Alipay + prenotazione Halfway Guesthouse', 'La camera con terrazza panoramica alla Halfway Guesthouse nella Gola della Tigre va prenotata con anticipo.'],
+      ['15 giorni prima', 'Treno panoramico Shangri-La → Dali + volo interno', 'Comodo su Trip.com: verificare bene i bagagli inclusi nei voli interni cinesi.']
+    ]
+  },
+  {
+    id: 'acque',
+    num: '04',
+    cjk: '滬山桂港',
+    name: 'Carso, Giardini e Fiumi',
+    short: 'Shanghai · Suzhou · Huangshan · Guilin/Yangshuo · Hong Kong',
+    flight: 'MXP → PVG / HKG → MXP',
+    flightNote: 'Open-jaw diretto (Air China/China Eastern + Cathay Pacific)',
+    days: 16,
+    ferie: 9,
+    pace: 'Poetico & vario · 5 basi',
+    maxAlt: '1.864 m',
+    climateTag: 'Clima 7.5/10',
+    accent: '#375B41',
+    accentSoft: '#DDE8DF',
+    heroPlate: 'guilin',
+    gallery: ['guilin', 'shanghai', 'chengdu'],
+    regions: ['est', 'sud'],
+    stops: ['pvg', 'hsn', 'kwl', 'hkg'],
+    legs: [
+      { from: 'MXP', to: 'PVG', mode: 'air', code: 'MU / CA', dur: '11h 20m', note: 'Diretto Malpensa → Shanghai Pudong' },
+      { from: 'pvg', to: 'hsn', mode: 'rail', code: 'G7301 · 300 km/h', dur: '2h 40m', note: 'Shanghai Hongqiao → Huangshan Nord' },
+      { from: 'hsn', to: 'kwl', mode: 'rail', code: 'G-Train via Nanchang', dur: '6h 15m', note: 'Oppure volo corto Hangzhou → Guilin (2h)' },
+      { from: 'kwl', to: 'hkg', mode: 'rail', code: 'G319 · Diretto!', dur: '3h 15m', note: 'Treno diretto Guilin → Hong Kong West Kowloon' },
+      { from: 'HKG', to: 'MXP', mode: 'air', code: 'CX233 · Cathay', dur: '12h 15m', note: 'Diretto notturno Hong Kong → Malpensa' }
+    ],
+    why: 'La Cina più romantica e pittorica, perfetta in coppia: i platani della Concessione Francese, i giardini di Suzhou, l’alba sopra il mare di nuvole dormendo in vetta a Huangshan, le risaie carsiche di Yangshuo in bicicletta e il gran finale cinematografico sullo skyline di Hong Kong.',
+    con: 'Al sud (Guilin e Hong Kong) tra fine maggio e inizio giugno l’aria è già caldo-umida e un acquazzone pomeridiano va messo in conto — in compenso la nebbia che sale dai picchi dopo la pioggia è lo spettacolo più bello del fiume Li.',
+    costs: { volo: 820, hotel: 620, treni: 250, cibo: 360, ingressi: 190 },
+    extras: [
+      { n: 'Notte in vetta sul Monte Giallo (Huangshan) per l’alba', c: 140 },
+      { n: 'Zattera privata sul fiume Yulong + guida in e-bike', c: 60 },
+      { n: 'Boutique resort affacciato sui picchi carsici a Yangshuo', c: 125 },
+      { n: 'Cena stellata dim sum & rooftop bar a Hong Kong', c: 110 }
+    ],
+    chapters: [
+      {
+        city: 'Shanghai & Suzhou', hanzi: '上海 · 苏州', nights: '4 notti', stay: 'Ex Concessione Francese',
+        food: 'Xiaolongbao, caffè di Wukang Road e cena moderna a Xintiandi',
+        days: [
+          { d: 1, date: 'Sab 22 Mag', t: 'Volo diretto Malpensa → Shanghai', x: 'Partenza da MXP verso Pudong (PVG).', tag: 'Diretto · 11h 20m' },
+          { d: 2, date: 'Dom 23 Mag', t: 'Concessione Francese e Bund al tramonto', x: 'Passeggiata lenta tra ville liberty e prima vista notturna di Pudong.', tag: 'Arrivo a PVG' },
+          { d: 3, date: 'Lun 24 Mag', t: 'Giardini classici e canali di Suzhou', x: 'Gita giornaliera (25 min di treno): Giardino dell’Amministratore Umile e vicoli sull’acqua.', tag: 'G-Train · 25 min' },
+          { d: 4, date: 'Mar 25 Mag', t: 'Pudong, West Bund e Museo di Shanghai', x: 'Architettura contemporanea e arte classica prima di partire verso le montagne.', tag: 'Cultura & design' }
+        ]
+      },
+      {
+        city: 'Huangshan & villaggi Huizhou', hanzi: '黄山 · 宏村', nights: '3 notti', stay: '1 notte a Hongcun + 1 notte in vetta a Huangshan',
+        food: 'Tè verde Huangshan Mao Feng e cucina tradizionale dell’Anhui',
+        days: [
+          { d: 5, date: 'Mer 26 Mag', t: 'Treno veloce per Huangshan e villaggio di Hongcun', x: 'Arrivo in treno e pomeriggio tra le facciate bianche riflesse nello stagno della Luna di Hongcun (set di La Tigre e il Dragone).', tag: 'G7301 · 2h 40m' },
+          { d: 6, date: 'Gio 27 Mag', t: 'Salita in vetta a Huangshan e tramonto tra i pini', x: 'Si sale leggeri con zainetto 24h in funivia, sentieri sul Gran Canyon del Mare Occidentale e tramonto in quota.', tag: '1.800 m · in vetta' },
+          { d: 7, date: 'Ven 28 Mag', t: 'Alba sul mare di nuvole e trasferimento verso il sud', x: 'Alba alle 5:15 dai picchi di granito, discesa e spostamento verso il Guangxi.', tag: 'Spettacolo all’alba' }
+        ]
+      },
+      {
+        city: 'Guilin & Yangshuo', hanzi: '阳朔', nights: '4 notti', stay: 'Lungo il fiume Yulong (fuori dal caos di West Street)',
+        food: 'Guilin mifen, zuppa d’olio di tè e pesce alla birra',
+        days: [
+          { d: 8, date: 'Sab 29 Mag', t: 'Arrivo tra i picchi carsici di Yangshuo', x: 'Check-in in un hotel con piscina affacciata sui coni di calcare verde.', tag: 'Paesaggio da dipinto' },
+          { d: 9, date: 'Dom 30 Mag', t: 'Zattera di bambù sullo Yulong e giro in e-bike', x: 'Discesa silenziosa su zattera di bambù (senza motore!) e pomeriggio in bici tra risaie e ponti Ming.', tag: '25 km in e-bike' },
+          { d: 10, date: 'Lun 31 Mag', t: 'Xingping, fiume Li e alba dalla collina Xianggong', x: 'Il punto panoramico più iconico sull’ansa del fiume Li (quello stampato sulla banconota da 20 Yuan!).', tag: 'Icona 20 RMB' },
+          { d: 11, date: 'Mar 1 Giu', t: 'Giorno lento: lezione di cucina o grotte e tè', x: 'Mattinata senza sveglia per godersi il ritmo rurale prima della metropoli.', tag: 'Respiro' }
+        ]
+      },
+      {
+        city: 'Hong Kong', hanzi: '香港', nights: '4 notti', stay: 'Sheung Wan o Wan Chai (Hong Kong Island)',
+        food: 'Dim sum a vapore, roasted goose, cha chaan teng e cocktail su Central',
+        days: [
+          { d: 12, date: 'Mer 2 Giu', t: 'Treno diretto Guilin → Hong Kong West Kowloon', x: 'Dogana comodissima direttamente in stazione a Hong Kong! Sera sul mitico Star Ferry tra Kowloon e Central.', tag: 'G319 · 3h 15m' },
+          { d: 13, date: 'Gio 3 Giu', t: 'Victoria Peak, Mid-Levels e templi di Sheung Wan', x: 'Sentiero panoramico attorno al Peak, mercati del pesce essiccato e gallerie di Hollywood Road.', tag: 'Hong Kong Island' },
+          { d: 14, date: 'Ven 4 Giu', t: 'Lantau o spiagge di Dragon’s Back', x: 'Escursione sul crinale vista oceano (o traghetto verso l’isola senza auto di Lamma per cena di pesce al tramonto).', tag: 'Mare & creste' },
+          { d: 15, date: 'Sab 5 Giu', t: 'Ultimo dim sum e volo notturno Cathay HKG → MXP', x: 'Check-in in città con Airport Express e volo diretto notturno su Milano.', tag: 'CX233 · diretto' },
+          { d: 16, date: 'Dom 6 Giu', t: 'Atterraggio a Milano Malpensa', x: 'Arrivo a Malpensa al mattino presto.', tag: 'Fine viaggio' }
+        ]
+      }
+    ],
+    bookings: [
+      ['Gennaio – Febbraio', 'Volo open-jaw MXP → PVG / HKG → MXP', 'Rientrare con il diretto Cathay Pacific da Hong Kong è uno dei ritorni più comodi dall’Asia.'],
+      ['Febbraio – Marzo', 'Hotel in vetta a Huangshan (es. Xihai o Baiyun)', 'Pochissime stanze in cima alla montagna: conviene bloccarle con larghissimo anticipo.'],
+      ['Marzo', 'Resort sul fiume Yulong a Yangshuo & hotel a Hong Kong', 'A Yangshuo evitare West Street e dormire nella valle tranquilla dello Yulong.'],
+      ['15 giorni prima', 'Treni Gaotie Shanghai–Huangshan e Guilin–Hong Kong', 'Il treno diretto G319 Guilin → Hong Kong West Kowloon va prenotato appena apre la finestra (-15 gg).']
+    ]
+  }
+];
+
+const CLIMA_REGIONS = [
+  { id: 'nord', name: 'Pechino & Muraglia', temp: '25° / 13°', minP: 26, maxP: 74, rain: 'Bassa (18%)', crowd: 'Moderata', note: 'Clima asciutto, giornate lunghissime e cieli più tersi rispetto a luglio. Perfetto per camminare sulla Muraglia.' },
+  { id: 'xian', name: "Xi'an & Cina centrale", temp: '27° / 15°', minP: 34, maxP: 82, rain: 'Bassa (22%)', crowd: 'Moderata', note: 'Caldo piacevole di giorno e serate ideali per girare sulle mura Ming in bicicletta.' },
+  { id: 'sichuan', name: 'Chengdu & Chongqing', temp: '26° / 18°', minP: 42, maxP: 78, rain: 'Media (38%)', crowd: 'Bassa', note: 'Mite e verde a Chengdu, più umido a Chongqing. Prima della grande afa estiva di luglio–agosto.' },
+  { id: 'hunan', name: 'Zhangjiajie & Fenghuang', temp: '24° / 16°', minP: 38, maxP: 72, rain: 'Media (44%)', crowd: 'Media', note: 'Qualche rovescio crea il celebre mare di nuvole tra i pilastri di quarzo al mattino presto.' },
+  { id: 'yunnan', name: 'Yunnan & Shangri-La', temp: '21° / 10°', minP: 18, maxP: 62, rain: 'Bassa (25%)', crowd: 'Bassa', note: 'La regione regina di fine maggio: aria fresca, cieli nitidi e fioriture alpine prima del monsone di luglio.' },
+  { id: 'est', name: 'Shanghai, Suzhou & Sud', temp: '27° / 19°', minP: 46, maxP: 84, rain: 'Media (42%)', crowd: 'Moderata', note: 'Caldo piacevole prima delle “piogge delle prugne” di metà giugno. A Guilin qualche scroscio scenografico.' }
+];
+
+const KIT_ITEMS = [
+  { idx: '01 · DOCUMENTI', title: 'Zero visto fino al 2028', body: 'I cittadini italiani con passaporto ordinario entrano in Cina senza visto fino a 30 giorni (esenzione prorogata fino al 31 dicembre 2028). Serve solo passaporto con validità residua di almeno 6 mesi e indirizzo del primo hotel per l’Arrival Card.', pill: 'Passaporto + hotel 1ª notte' },
+  { idx: '02 · PAGAMENTI', title: 'Alipay & WeChat Pay pronti', body: 'In Cina si paga tutto con QR code, dal ristorante stellato allo spiedino da 1 €. Scaricate Alipay prima di partire, verificate il passaporto e collegate Visa/Mastercard italiana (es. Revolut/Wise): 0% di commissioni sotto i 200 ¥ (~25 €).', pill: 'Installare e verificare da Milano' },
+  { idx: '03 · CONNESSIONE', title: 'eSIM libera (niente VPN)', body: 'Una eSIM internazionale Asia/Cina (es. Trip.com HK, Airalo, Holafly) instrada il traffico via Hong Kong o Singapore: WhatsApp, Instagram, Gmail e Google funzionano normalmente senza bisogno di VPN. Il Wi-Fi degli hotel invece è filtrato.', pill: '15–20 GB a testa per 16 giorni' },
+  { idx: '04 · TRENI GAOTIE', title: 'Il passaporto è il biglietto', body: 'I treni ad alta velocità aprono esattamente 15 giorni prima. Prenotandoli su Trip.com (in italiano, commissione minima) non serve ritirare carta: in stazione si scansiona il passaporto ai varchi automatici. Arrivate 35–40 min prima per i controlli stile aeroporto.', pill: 'Finestra vendita: -15 giorni' },
+  { idx: '05 · MAPPE & LINGUA', title: 'Apple Maps o Amap + DiDi', body: 'Google Maps in Cina ha coordinate sfalsate. Su iPhone usate Apple Maps (in Cina usa dati locali precisissimi in inglese!); in alternativa scaricate Amap (ora in inglese). Per i taxi usate DiDi direttamente dentro l’app Alipay.', pill: 'Zero barriere linguistiche' },
+  { idx: '06 · BIGLIETTI HOT', title: 'Città Proibita a -7 giorni', body: 'Le grandi attrazioni cinesi sono a numero chiuso nominale con passaporto. La Città Proibita apre alle 20:00 di Pechino (14:00 italiane) 7 giorni prima e si esaurisce in fretta; chiusa ogni lunedì.', pill: 'Sveglia alle 13:55 italiane' }
+];
+
+const EUR_TO_CNY = 7.85;
+const STYLE_MULT = [
+  { hotel: 0.68, cibo: 0.72, treni: 1 },
+  { hotel: 1.0, cibo: 1.0, treni: 1 },
+  { hotel: 1.65, cibo: 1.48, treni: 1.35 }
+];
+const COST_LABELS = [
+  ['volo', 'Voli A/R da Malpensa (MXP)'],
+  ['hotel', 'Hotel (quota a testa, camera doppia)'],
+  ['treni', 'Treni Gaotie & spostamenti interni'],
+  ['cibo', 'Ristoranti, street food e case da tè'],
+  ['ingressi', 'Ingressi, parchi, funivie e musei']
+];
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const save = (k, v) => { try { localStorage.setItem('cina27linda:' + k, JSON.stringify(v)); } catch {} };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem('cina27linda:' + k)) ?? d; } catch { return d; } };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let currency = load('curr', 'EUR');
+let styleIdx = load('style', 1);
+let activeRoute = ROUTES.find(r => r.id === (location.hash.slice(1).split('?')[0] || load('route', 'classica'))) || ROUTES[0];
+let activeStopId = activeRoute.stops[0];
+let animRaf = null;
+
+function fmtMoney(eurVal) {
+  if (currency === 'CNY') {
+    const cny = Math.round((eurVal * EUR_TO_CNY) / 50) * 50;
+    return '¥\u00A0' + cny.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+  const e = Math.round(eurVal / 10) * 10;
+  return e.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00A0€';
+}
+
+function fmtBoth(eurVal) {
+  const e = Math.round(eurVal / 10) * 10;
+  const cny = Math.round((e * EUR_TO_CNY) / 50) * 50;
+  return currency === 'CNY'
+    ? `≈\u00A0${e.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}\u00A0€`
+    : `≈\u00A0¥\u00A0${cny.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+}
+
+function animateTotal(el, targetEur) {
+  if (reduced) { el.textContent = fmtMoney(targetEur); el.dataset.val = String(targetEur); return; }
+  const start = Number(el.dataset.val ?? targetEur);
+  el.dataset.val = String(targetEur);
+  const t0 = performance.now(), dur = 380;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmtMoney(start + (targetEur - start) * eased);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ==================== Lightbox ==================== */
+const lb = $('#lightbox'), lbImg = $('#lb-img'), lbCap = $('#lb-cap'), lbSub = $('#lb-sub'), lbNum = $('#lb-num');
+let lbList = [], lbIdx = 0;
+function lbShow(i) {
+  if (!lbList.length) return;
+  lbIdx = (i + lbList.length) % lbList.length;
+  const p = PLATES[lbList[lbIdx]];
+  lbImg.src = p.src; lbImg.alt = p.title;
+  lbCap.textContent = p.title;
+  lbSub.textContent = `${p.sub} · ${p.coord}`;
+  lbNum.textContent = lbList.length > 1 ? `${lbIdx + 1} / ${lbList.length}` : '';
+}
+function lbOpen(keys, idx = 0) {
+  lbList = keys; lb.hidden = false; document.body.style.overflow = 'hidden'; lbShow(idx); $('#lb-close').focus();
+}
+function lbClose() { lb.hidden = true; document.body.style.overflow = ''; }
+$('#lb-close').addEventListener('click', lbClose);
+$('#lb-prev').addEventListener('click', () => lbShow(lbIdx - 1));
+$('#lb-next').addEventListener('click', () => lbShow(lbIdx + 1));
+lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') lbClose();
+  if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+  if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+});
+
+/* ==================== Render Static Structures ==================== */
+// 1. Tickets
+$('#tickets').innerHTML = ROUTES.map(r => `
+  <button type="button" class="ticket" role="radio" data-id="${r.id}" style="--r-col:${r.accent}">
+    <div class="ticket-top">
+      <span>Rotta ${r.num} · ${r.climateTag}</span>
+      <span class="ticket-cjk">${r.cjk}</span>
+    </div>
+    <h3>${esc(r.name)}</h3>
+    <div class="ticket-cities">${esc(r.short)}</div>
+    <div class="ticket-rail">
+      <span>${esc(r.flight)}</span>
+      <strong>${r.days} gg · ${r.ferie} ferie</strong>
+    </div>
+  </button>
+`).join('');
+
+// 2. Strategic Calendar (May 1 – June 15, 2027 = 46 days)
+// May 1, 2027 is Saturday (day 6).
+{
+  const DOW = ['D', 'L', 'M', 'M', 'G', 'V', 'S'];
+  const start = Date.UTC(2027, 4, 1);
+  let html = '';
+  for (let i = 0; i < 46; i++) {
+    const dt = new Date(start + i * 864e5);
+    const m = dt.getUTCMonth(); // 4 = May, 5 = June
+    const d = dt.getUTCDate();
+    const w = dt.getUTCDay();
+    const isMayDay = m === 4 && d >= 1 && d <= 5;
+    const isDragon = m === 5 && d === 9;
+    const isIta = m === 5 && d === 2;
+    const isTrip = (m === 4 && d >= 22) || (m === 5 && d <= 6);
+    const cls = ['cday'];
+    if (w === 0 || w === 6) cls.push('is-we');
+    if (isMayDay || isDragon) cls.push('is-avoid');
+    if (isTrip) cls.push('is-trip');
+    if (isIta) cls.push('is-ita');
+    const title = isMayDay ? 'Festa del Lavoro Cina (folla estrema)'
+      : isDragon ? 'Dragon Boat Festival 2027 (festa nazionale Cina)'
+      : isIta ? '2 Giugno · Festa della Repubblica (1 giorno di ferie risparmiato!)'
+      : isTrip ? 'Finestra d’oro viaggio Matteo & Linda' : '';
+    html += `<div class="${cls.join(' ')}" title="${esc(title)}"><span>${d}</span><small>${DOW[w]}</small></div>`;
+  }
+  $('#cal-days').innerHTML = html;
+}
+
+// 3. Kit cards
+$('#kit-grid').innerHTML = KIT_ITEMS.map(k => `
+  <article class="kit-card">
+    <span class="kit-idx">${esc(k.idx)}</span>
+    <h3>${esc(k.title)}</h3>
+    <p>${esc(k.body)}</p>
+    <div class="kit-pill">${esc(k.pill)}</div>
+  </article>
+`).join('');
+
+// 4. Comparator selects
+const optHtml = ROUTES.map(r => `<option value="${r.id}">${r.num} · ${esc(r.name)}</option>`).join('');
+$('#sel-a').innerHTML = optHtml;
+$('#sel-b').innerHTML = optHtml;
+$('#sel-a').value = ROUTES[0].id;
+$('#sel-b').value = ROUTES[2].id;
+
+/* ==================== Cartographic SVG Map ==================== */
+function curvePath(a, b, bend = 0.16) {
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const cx = mx - dy * bend, cy = my + dx * bend;
+  return `M ${a.x} ${a.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x} ${b.y}`;
+}
+
+function renderAtlas(route) {
+  if (animRaf) cancelAnimationFrame(animRaf);
+  const svg = $('#atlas-svg');
+  // Stylized crisp geographic silhouette of mainland China + Hainan/Taiwan accents
+  const chinaOutline = `M 118,175 L 158,136 L 204,126 L 238,94 L 278,108 L 310,145 L 368,152 L 424,148 L 486,138 L 538,112 L 584,74 L 622,52 L 668,66 L 716,95 L 748,104 L 740,142 L 704,166 L 670,188 L 642,196 L 628,224 L 652,238 L 634,264 L 632,294 L 656,326 L 654,366 L 636,408 L 604,448 L 558,486 L 512,500 L 474,496 L 444,506 L 414,474 L 372,482 L 336,466 L 308,434 L 288,392 L 246,374 L 182,360 L 122,324 L 84,274 L 74,230 L 96,204 Z`;
+  const hainan = `M 476,522 Q 496,514 504,528 Q 494,544 474,538 Z`;
+  const taiwan = `M 664,424 Q 676,436 670,468 Q 658,460 660,432 Z`;
+  const yellowRiver = `M 310,275 Q 372,248 418,212 Q 456,196 476,258 Q 524,266 616,246`;
+  const yangtze = `M 255,326 Q 332,354 378,388 Q 430,362 496,356 Q 574,344 648,325`;
+
+  let graticule = '';
+  for (let x = 120; x <= 740; x += 124) graticule += `<line class="map-grid-line" x1="${x}" y1="30" x2="${x}" y2="535"/>`;
+  for (let y = 90; y <= 490; y += 100) graticule += `<line class="map-grid-line" x1="50" y1="${y}" x2="770" y2="${y}"/>`;
+
+  // Route segments
+  const segPaths = [];
+  let arcsSvg = '';
+  for (let i = 0; i < route.stops.length - 1; i++) {
+    const a = CITIES[route.stops[i]], b = CITIES[route.stops[i + 1]];
+    const leg = route.legs.find(l => l.from === route.stops[i] && l.to === route.stops[i + 1]);
+    const isAir = leg && leg.mode === 'air';
+    const d = curvePath(a, b, isAir ? -0.18 : 0.14);
+    segPaths.push(d);
+    arcsSvg += `<path id="seg-${i}" class="${isAir ? 'route-air' : 'route-rail'}" d="${d}" />`;
+  }
+
+  // Entry & exit MXP arrows
+  const firstCity = CITIES[route.stops[0]];
+  const lastCity = CITIES[route.stops[route.stops.length - 1]];
+  const mxpIn = `M 56,112 Q ${(56 + firstCity.x) * 0.45},${Math.min(106, firstCity.y - 48)} ${firstCity.x},${firstCity.y}`;
+  const mxpOut = `M ${lastCity.x},${lastCity.y} Q ${(76 + lastCity.x) * 0.42},${Math.min(195, lastCity.y - 68)} 56,154`;
+  arcsSvg = `<path class="route-air" style="opacity:.45" d="${mxpIn}"/><path class="route-air" style="opacity:.32" d="${mxpOut}"/>` + arcsSvg;
+
+  // City nodes (show route stops prominently + subtle reference cities)
+  const refIds = ['pek', 'xiy', 'ctu', 'pvg', 'dyg', 'ckg', 'ljg', 'dig', 'hsn', 'kwl', 'hkg'];
+  const allShown = [...new Set([...refIds, ...route.stops])];
+  let nodesSvg = '';
+  for (const id of allShown) {
+    const c = CITIES[id];
+    const inRoute = route.stops.includes(id);
+    const active = id === activeStopId;
+    const dx = id === 'dig' || id === 'tlg' || id === 'fhg' ? -12 : 12;
+    const anchor = dx < 0 ? 'end' : 'start';
+    const dy = id === 'tlg' ? -10 : id === 'dlu' ? 16 : 4;
+    nodesSvg += `
+      <g class="city-node${inRoute ? '' : ' is-muted'}${active ? ' is-active' : ''}" data-city="${id}" tabindex="${inRoute ? 0 : -1}" role="${inRoute ? 'button' : 'presentation'}" aria-label="${esc(c.name)}">
+        <circle class="ring" cx="${c.x}" cy="${c.y}" r="${active ? 7.5 : inRoute ? 5.5 : 3.2}"/>
+        ${inRoute ? `<text class="city-lbl" x="${c.x + dx}" y="${c.y + dy}" text-anchor="${anchor}">${esc(c.name)}</text>` : ''}
+        ${inRoute ? `<text class="city-cjk" x="${c.x + dx}" y="${c.y + dy + 13}" text-anchor="${anchor}">${esc(c.hanzi)}</text>` : ''}
+      </g>`;
+  }
+
+  svg.innerHTML = `
+    <g aria-hidden="true">${graticule}</g>
+    <path class="china-land" d="${chinaOutline}"/>
+    <path class="china-land" d="${hainan}"/>
+    <path class="china-land" d="${taiwan}"/>
+    <path class="china-river" d="${yellowRiver}"/>
+    <path class="china-river" d="${yangtze}"/>
+    <text x="56" y="70" font-family="var(--mono)" font-size="11" fill="var(--seal)" font-weight="700">← MXP MILANO</text>
+    <text x="56" y="86" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">${esc(route.flight)}</text>
+    <g>${arcsSvg}</g>
+    <circle id="train-pulse" class="train-pulse" r="5.5" cx="${firstCity.x}" cy="${firstCity.y}" style="display:${reduced ? 'none' : 'block'}"/>
+    <g>${nodesSvg}</g>
+  `;
+
+  // Bind click & keyboard on route cities
+  svg.querySelectorAll('.city-node:not(.is-muted)').forEach(g => {
+    const pick = () => selectStop(g.dataset.city);
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+
+  // Animate gliding train marker along route segments
+  if (!reduced && segPaths.length) {
+    const segEls = segPaths.map((_, i) => svg.querySelector(`#seg-${i}`)).filter(Boolean);
+    const pulse = svg.querySelector('#train-pulse');
+    const totalLen = segEls.reduce((s, el) => s + el.getTotalLength(), 0);
+    const t0 = performance.now();
+    const cycleMs = 7600;
+    const tick = now => {
+      const p = ((now - t0) % cycleMs) / cycleMs;
+      let dist = p * totalLen;
+      for (const el of segEls) {
+        const l = el.getTotalLength();
+        if (dist <= l) {
+          const pt = el.getPointAtLength(dist);
+          pulse.setAttribute('cx', pt.x.toFixed(1));
+          pulse.setAttribute('cy', pt.y.toFixed(1));
+          break;
+        }
+        dist -= l;
+      }
+      animRaf = requestAnimationFrame(tick);
+    };
+    animRaf = requestAnimationFrame(tick);
+  }
+}
+
+function selectStop(cityId) {
+  if (!activeRoute.stops.includes(cityId)) return;
+  activeStopId = cityId;
+  const idx = activeRoute.stops.indexOf(cityId);
+  const c = CITIES[cityId];
+
+  // Update pills & SVG active states
+  $$('#stop-pills .stop-pill').forEach(b => b.setAttribute('aria-selected', String(b.dataset.city === cityId)));
+  $$('#atlas-svg .city-node').forEach(g => {
+    const on = g.dataset.city === cityId;
+    g.classList.toggle('is-active', on);
+    const ring = g.querySelector('.ring');
+    if (ring && !g.classList.contains('is-muted')) ring.setAttribute('r', on ? '7.5' : '5.5');
+  });
+
+  // Find arriving or departing leg
+  const nextLeg = activeRoute.legs.find(l => l.from === cityId) || activeRoute.legs.find(l => l.to === cityId);
+  $('#dos-step').textContent = `Tappa 0${idx + 1} di 0${activeRoute.stops.length} · ${activeRoute.name}`;
+  $('#dos-name').textContent = c.name;
+  $('#dos-hanzi').textContent = c.hanzi;
+  $('#dos-desc').textContent = c.desc;
+  $('#dos-kv').innerHTML = `
+    <div><dt>Clima fine mag/giu</dt><dd class="num">${esc(c.clima)}</dd></div>
+    <div><dt>Collegamento</dt><dd class="num">${nextLeg ? esc(nextLeg.dur + ' · ' + nextLeg.code) : 'Base di partenza'}</dd></div>
+    <div><dt>Volo MXP rotta</dt><dd class="num">${esc(activeRoute.flight)}</dd></div>
+    <div><dt>Passo consigliato</dt><dd>${esc(activeRoute.pace)}</dd></div>
+  `;
+  $('#dos-dish').textContent = c.dish;
+}
+
+/* ==================== Budget & Comparator ==================== */
+function calcRouteCosts(r, sIdx) {
+  const m = STYLE_MULT[sIdx];
+  const breakdown = COST_LABELS.map(([k, lbl]) => {
+    const val = Math.round(r.costs[k] * (m[k] || 1));
+    return { k, lbl, val };
+  });
+  const baseSum = breakdown.reduce((a, x) => a + x.val, 0);
+  const chosen = load('ex:' + r.id, []);
+  const extraSum = r.extras.reduce((a, x, i) => a + (chosen.includes(i) ? x.c : 0), 0);
+  return { breakdown, baseSum, total: baseSum + extraSum };
+}
+
+function renderBudget() {
+  const { breakdown, total } = calcRouteCosts(activeRoute, styleIdx);
+  $('#b-route-name').textContent = activeRoute.name;
+  animateTotal($('#b-total'), total);
+  const perDay = Math.round(total / activeRoute.days);
+  $('#b-sub').innerHTML = `${fmtBoth(total)} · circa <strong>${fmtMoney(perDay)}/giorno</strong> · In due (Matteo &amp; Linda): <strong>${fmtMoney(total * 2)}</strong>`;
+
+  $$('#style-group button').forEach(b => {
+    const on = +b.dataset.s === styleIdx;
+    b.setAttribute('aria-checked', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+
+  const maxV = Math.max(...breakdown.map(x => x.val));
+  $('#bars-box').innerHTML = breakdown.map(x => `
+    <div class="bar-row">
+      <span>${esc(x.lbl)}</span>
+      <b>${fmtMoney(x.val)}</b>
+      <div class="bar-track"><div class="bar-fill" style="width:${(x.val / maxV * 100).toFixed(1)}%"></div></div>
+    </div>
+  `).join('');
+
+  const totalsAll = ROUTES.map(r => calcRouteCosts(r, styleIdx).baseSum);
+  const maxAll = Math.max(...totalsAll);
+  $('#all-cmp').innerHTML = ROUTES.map((r, i) => `
+    <button type="button" class="cmp-btn" data-id="${r.id}" aria-pressed="${r.id === activeRoute.id}" style="--c-bar:${r.accent}">
+      <span>${r.num} · ${esc(r.name)}</span>
+      <i style="width:${(totalsAll[i] / maxAll * 100).toFixed(1)}%"></i>
+      <b>${fmtMoney(totalsAll[i])}</b>
+    </button>
+  `).join('');
+
+  renderVersus();
+}
+
+function renderVersus() {
+  const fill = (id, colEl, bodyEl) => {
+    const r = ROUTES.find(x => x.id === id) || ROUTES[0];
+    const { total } = calcRouteCosts(r, styleIdx);
+    $(colEl).style.setProperty('--vc', r.accent);
+    $(bodyEl).innerHTML = `
+      <dl class="v-dl">
+        <div><dt>Voli MXP</dt><dd>${esc(r.flight)}</dd></div>
+        <div><dt>Durata / Ferie</dt><dd>${r.days} gg / ${r.ferie} ferie</dd></div>
+        <div><dt>Stima a testa</dt><dd>${fmtMoney(total)}</dd></div>
+        <div><dt>In due</dt><dd>${fmtMoney(total * 2)}</dd></div>
+        <div><dt>Quota massima</dt><dd>${esc(r.maxAlt)}</dd></div>
+        <div><dt>Clima mag–giu</dt><dd>${esc(r.climateTag)}</dd></div>
+      </dl>
+      <p>${esc(r.why)}</p>
+      <p><strong>Trade-off:</strong> ${esc(r.con)}</p>
+    `;
+  };
+  fill($('#sel-a').value, '#vc-a', '#vb-a');
+  fill($('#sel-b').value, '#vc-b', '#vb-b');
+}
+
+/* ==================== Checklist ==================== */
+function renderChecklist() {
+  const done = load('chk:' + activeRoute.id, []);
+  const n = activeRoute.bookings.length;
+  $('#chk-route').textContent = activeRoute.name;
+  $('#chk-stat').textContent = `${done.length} su ${n} spuntate · salvato sul dispositivo`;
+  $('#chk-fill').style.width = `${n ? (done.length / n * 100).toFixed(1) : 0}%`;
+  $('#check-list').innerHTML = activeRoute.bookings.map(([when, what, note], i) => `
+    <li>
+      <label>
+        <input type="checkbox" data-i="${i}" ${done.includes(i) ? 'checked' : ''}>
+        <span class="check-when">${esc(when)}</span>
+        <span class="check-what">${esc(what)}</span>
+        <span class="check-note">${esc(note)}</span>
+      </label>
+    </li>
+  `).join('');
+}
+
+/* ==================== Master Route Switch ==================== */
+function showRoute(route, pushHash = false) {
+  activeRoute = route;
+  activeStopId = route.stops[0];
+  save('route', route.id);
+
+  // Smooth @property accent transition
+  const root = document.documentElement.style;
+  root.setProperty('--accent', route.accent);
+  root.setProperty('--accent-soft', route.accentSoft);
+
+  // Tickets
+  $$('#tickets .ticket').forEach(b => {
+    const on = b.dataset.id === route.id;
+    b.setAttribute('aria-checked', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+
+  // Hero Plate
+  const hp = PLATES[route.heroPlate];
+  const img = $('#hero-img');
+  if (img.getAttribute('src') !== hp.src) {
+    img.style.opacity = '0.25';
+    img.onload = () => { img.style.opacity = '1'; };
+    img.src = hp.src;
+    img.alt = hp.title;
+    if (img.complete) img.style.opacity = '1';
+  }
+  $('#hero-plate-title').textContent = hp.title;
+  $('#hero-plate-sub').textContent = hp.sub;
+  $('#hero-plate-coord').textContent = hp.coord;
+  $('#hero-active-label').textContent = `${route.num} · ${route.name}`;
+
+  // Atlas & Stop Pills & Timetable
+  $('#atlas-route-code').textContent = `ROTTA ${route.num} · ${route.flight}`;
+  $('#stop-pills').innerHTML = route.stops.map((sid, i) => `
+    <button type="button" class="stop-pill" role="tab" data-city="${sid}" aria-selected="${i === 0}">0${i + 1} · ${esc(CITIES[sid].name)}</button>
+  `).join('');
+  $('#stop-pills').querySelectorAll('.stop-pill').forEach(b => b.addEventListener('click', () => selectStop(b.dataset.city)));
+
+  renderAtlas(route);
+  selectStop(activeStopId);
+
+  const railCount = route.legs.filter(l => l.mode === 'rail').length;
+  $('#tt-summary').textContent = `${route.legs.length} tratte principali · ${railCount} via terra / Gaotie`;
+  $('#tt-rows').innerHTML = route.legs.map(l => {
+    const fn = CITIES[l.from] ? CITIES[l.from].name : l.from;
+    const tn = CITIES[l.to] ? CITIES[l.to].name : l.to;
+    return `
+      <div class="tt-leg">
+        <div class="tt-leg-top">
+          <span class="tt-badge ${l.mode === 'rail' ? 'is-rail' : 'is-air'}">${l.mode === 'rail' ? 'GAOTIE / TERRA' : 'VOLO'}</span>
+          <span>${esc(l.dur)}</span>
+        </div>
+        <strong>${esc(fn)} → ${esc(tn)}</strong>
+        <span>${esc(l.code)} · ${esc(l.note)}</span>
+      </div>`;
+  }).join('');
+
+  // Clima highlighting
+  $('#clima-grid').innerHTML = CLIMA_REGIONS.map(cl => {
+    const on = route.regions.includes(cl.id);
+    return `
+      <article class="clima-card ${on ? 'is-on' : 'is-dim'}">
+        <div class="clima-top"><h4>${esc(cl.name)}</h4><span>${esc(cl.temp)}</span></div>
+        <div class="clima-bar"><i style="left:${cl.minP}%;width:${cl.maxP - cl.minP}%"></i></div>
+        <div class="clima-meta"><span>Pioggia: ${esc(cl.rain)}</span><span>Folla: ${esc(cl.crowd)}</span></div>
+        <p>${esc(cl.note)}</p>
+      </article>`;
+  }).join('');
+
+  // Diario Verdict & Gallery & Chapters
+  $('#d-title').textContent = route.name;
+  $('#d-sub').textContent = `${route.short} · ${route.flightNote}`;
+  $('#d-why').textContent = route.why;
+  $('#d-con').textContent = route.con;
+  $('#d-stats').innerHTML = `
+    <div><dt>Durata / Ferie</dt><dd>${route.days} gg · ${route.ferie} ferie</dd></div>
+    <div><dt>Passo</dt><dd>${esc(route.pace)}</dd></div>
+    <div><dt>Quota max</dt><dd>${esc(route.maxAlt)}</dd></div>
+  `;
+
+  $('#gal-count').textContent = `${route.gallery.length} tavole ad alta definizione`;
+  $('#gallery-grid').innerHTML = route.gallery.map((pk, idx) => {
+    const p = PLATES[pk];
+    return `
+      <figure class="g-plate" tabindex="0" role="button" data-gi="${idx}" aria-label="Apri foto: ${esc(p.title)}">
+        <img src="${p.src}" alt="${esc(p.title)}">
+        <figcaption><span>${esc(p.title)}</span><small>0${idx + 1}</small></figcaption>
+      </figure>`;
+  }).join('');
+  $$('#gallery-grid .g-plate').forEach(fig => {
+    const open = () => lbOpen(route.gallery, +fig.dataset.gi);
+    fig.addEventListener('click', open);
+    fig.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+
+  $('#chapters').innerHTML = route.chapters.map((ch, idx) => `
+    <article class="chapter">
+      <div class="chap-head">
+        <div>
+          <div class="chap-kicker">Capitolo 0${idx + 1} · ${esc(ch.nights)}</div>
+          <h3>${esc(ch.city)} <span>${esc(ch.hanzi)}</span></h3>
+          <div class="chap-tips">
+            <span><strong>Dove dormire:</strong> ${esc(ch.stay)}</span>
+            <span><strong>A tavola:</strong> ${esc(ch.food)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="chap-days">
+        ${ch.days.map(day => `
+          <div class="day-card">
+            <div class="day-top">
+              <span class="day-num">G${String(day.d).padStart(2, '0')}</span>
+              <span class="day-date">${esc(day.date)}</span>
+            </div>
+            <h4>${esc(day.t)}</h4>
+            <p>${esc(day.x)}</p>
+            <div class="day-tag">${esc(day.tag)}</div>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `).join('');
+
+  // Extras checkboxes for active route
+  const chosenEx = load('ex:' + route.id, []);
+  $('#extras-list').innerHTML = route.extras.map((ex, i) => `
+    <label>
+      <input type="checkbox" data-i="${i}" ${chosenEx.includes(i) ? 'checked' : ''}>
+      <span>${esc(ex.n)}</span>
+      <span>+${fmtMoney(ex.c)}</span>
+    </label>
+  `).join('');
+
+  // Keep comparator column A synced with active route
+  $('#sel-a').value = route.id;
+  if ($('#sel-b').value === route.id) {
+    const other = ROUTES[(ROUTES.indexOf(route) + 1) % ROUTES.length];
+    $('#sel-b').value = other.id;
+  }
+
+  renderBudget();
+  renderChecklist();
+
+  if (pushHash) {
+    try { history.replaceState(null, '', '#' + route.id); } catch {}
+  }
+}
+
+/* ==================== Event Listeners ==================== */
+$('#tickets').addEventListener('click', e => {
+  const btn = e.target.closest('.ticket');
+  if (btn) showRoute(ROUTES.find(r => r.id === btn.dataset.id), true);
+});
+$('#tickets').addEventListener('keydown', e => {
+  const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (!dir) return;
+  e.preventDefault();
+  const btns = $$('#tickets .ticket');
+  const next = btns[(btns.indexOf(document.activeElement) + dir + btns.length) % btns.length];
+  next.click(); next.focus();
+});
+
+$('#all-cmp').addEventListener('click', e => {
+  const btn = e.target.closest('.cmp-btn');
+  if (btn) showRoute(ROUTES.find(r => r.id === btn.dataset.id), true);
+});
+
+$('#hero-plate').addEventListener('click', () => lbOpen(activeRoute.gallery, 0));
+$('#hero-plate').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(activeRoute.gallery, 0); } });
+
+$('#btn-replay').addEventListener('click', () => renderAtlas(activeRoute));
+
+$('#style-group').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  styleIdx = +b.dataset.s;
+  save('style', styleIdx);
+  renderBudget();
+});
+
+$('#extras-list').addEventListener('change', e => {
+  const i = +e.target.dataset.i;
+  const arr = load('ex:' + activeRoute.id, []).filter(x => x !== i);
+  if (e.target.checked) arr.push(i);
+  save('ex:' + activeRoute.id, arr);
+  renderBudget();
+});
+
+$('#check-list').addEventListener('change', e => {
+  const i = +e.target.dataset.i;
+  const arr = load('chk:' + activeRoute.id, []).filter(x => x !== i);
+  if (e.target.checked) arr.push(i);
+  save('chk:' + activeRoute.id, arr);
+  renderChecklist();
+});
+
+$('#sel-a').addEventListener('change', renderVersus);
+$('#sel-b').addEventListener('change', renderVersus);
+
+function setCurrency(c) {
+  currency = c;
+  save('curr', c);
+  $('#curr-eur').setAttribute('aria-pressed', String(c === 'EUR'));
+  $('#curr-cny').setAttribute('aria-pressed', String(c === 'CNY'));
+  // Refresh extras price tags + budget
+  const chosenEx = load('ex:' + activeRoute.id, []);
+  $('#extras-list').innerHTML = activeRoute.extras.map((ex, i) => `
+    <label>
+      <input type="checkbox" data-i="${i}" ${chosenEx.includes(i) ? 'checked' : ''}>
+      <span>${esc(ex.n)}</span>
+      <span>+${fmtMoney(ex.c)}</span>
+    </label>
+  `).join('');
+  renderBudget();
+}
+$('#curr-eur').addEventListener('click', () => setCurrency('EUR'));
+$('#curr-cny').addEventListener('click', () => setCurrency('CNY'));
+
+$('#btn-share').addEventListener('click', async () => {
+  const { total } = calcRouteCosts(activeRoute, styleIdx);
+  const isWeb = /^https?:/.test(location.protocol); const summary = isWeb ? `${location.origin}${location.pathname}#${activeRoute.id}` : `Cina 2027 (22 mag – 6 giu, da Malpensa) · Rotta ${activeRoute.num}: ${activeRoute.name} (${activeRoute.short}) — ~${fmtMoney(total)} a testa`;
+  const btn = $('#btn-share');
+  try { await navigator.clipboard.writeText(summary); } catch {}
+  btn.textContent = 'Copiato!'; btn.classList.add('is-copied');
+  setTimeout(() => { btn.textContent = 'Condividi'; btn.classList.remove('is-copied'); }, 2000);
+});
+
+/* Reading progress & scroll spy */
+const progFill = $('#prog-fill');
+const navLinks = $$('.nav-links a');
+const spyIds = ['inizio', 'atlante', 'finestra', 'diario', 'budget', 'kit'];
+function onScroll() {
+  const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  progFill.style.transform = `scaleX(${Math.min(1, scrollY / maxS).toFixed(4)})`;
+  let cur = spyIds[0];
+  for (const id of spyIds) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 130) cur = id;
+  }
+  navLinks.forEach(a => a.classList.toggle('is-now', a.getAttribute('href') === '#' + cur));
+}
+addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+
+/* Init */
+$('#curr-eur').setAttribute('aria-pressed', String(currency === 'EUR'));
+$('#curr-cny').setAttribute('aria-pressed', String(currency === 'CNY'));
+showRoute(activeRoute, false);
+onScroll();
+}
+</script>
+</body>
+</html>
